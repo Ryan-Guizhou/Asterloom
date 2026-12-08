@@ -1,0 +1,25 @@
+flowchart TB
+    CL["AI Client"] --> API["REST / SSE / OpenAPI"]
+    ST["Agent Studio"] --> API
+    API --> P["Platform: identity / application / release"]
+    API --> RUN["Run Coordinator"]
+    RUN --> I["Intent and Routing"]
+    RUN --> AG["Direct / ReAct / Planning / SubAgent"]
+    RUN --> WF["Workflow and Chatflow"]
+    AG --> C["Prompt / Context / Memory / Rules"]
+    WF --> C
+    AG --> X["Capability Executor"]
+    WF --> X
+    X --> E["Skill / MCP / Tool / Plugin"]
+    X --> K["RAG / Knowledge"]
+    K --> KR["Query plan / recall / evidence"]
+    KR --> C
+    X --> SB["Execution Workspace / Sandbox"]
+    C --> M["Model Gateway"]
+    K --> M
+    I --> M
+    RUN --> Q["Evaluation / Trace / Experience"]
+    RUN --> DB[("PostgreSQL / pgvector")]
+    K --> DB
+    SB --> FS[("Mounted Files / Object Store")]
+    E --> FS

@@ -1,0 +1,17 @@
+flowchart TD
+    Q["Query / @File / context"] --> P["Authorized scope / version / profile"]
+    P --> U["Query preprocessing / subqueries"]
+    U --> D["Document / exact file recall"]
+    U --> V["Dense / lexical / exact / FAQ recall"]
+    U --> X["Optional authorized external retrieval"]
+    D --> DOC["DocumentHit / FileRef"]
+    D -->|Focused document search| V
+    V --> F["Evidence candidate fusion and dedup"]
+    X --> F
+    F --> R["Rerank per subquery"]
+    R --> E["Resolve original spans / parent-child expansion"]
+    E --> C{"Evidence coverage sufficient?"}
+    C -->|Need repair within budget| U
+    C -->|Sufficient or stop| O["EvidencePack / coverage / status"]
+    DOC --> O
+    O --> B["Optional context assembly and generation"]

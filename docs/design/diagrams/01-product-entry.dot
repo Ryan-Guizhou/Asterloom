@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="产品双入口与应用运行", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+U [label="普通用户", shape=box, fillcolor="#f4f8fa"];
+C [label="AI Client /client", shape=box, fillcolor="#f4f8fa"];
+D [label="应用开发者", shape=box, fillcolor="#f4f8fa"];
+S [label="Agent Studio /studio", shape=box, fillcolor="#f4f8fa"];
+A [label="已发布应用目录 / 默认助手", shape=box, fillcolor="#e9f5f1"];
+B [label="应用构建 / 调试 / 评测 / 发布", shape=box, fillcolor="#e9f5f1"];
+R [label="统一 Run API", shape=box, fillcolor="#f4f8fa"];
+H [label="Agent Harness / Workflow Runtime", shape=box, fillcolor="#f4f8fa"];
+Z [label="模型 / Prompt / Context / Memory / R\nAG / Skill / MCP / Tools", shape=box, fillcolor="#e9f5f1"];
+Q [label="Trace / Evaluation / Experience", shape=box, fillcolor="#f4f8fa"];
+U -> C [label=""];
+D -> S [label=""];
+C -> A [label=""];
+S -> B [label=""];
+B -> A [label=""];
+A -> R [label=""];
+S -> R [label=""];
+R -> H [label=""];
+H -> Z [label=""];
+H -> Q [label=""];
+}

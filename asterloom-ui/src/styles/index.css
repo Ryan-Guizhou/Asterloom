@@ -1,0 +1,18 @@
+:root { font-family: system-ui, "Microsoft YaHei", sans-serif; color: #183334; background: #f5f7f7; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 16px 28px; background: #fff; border-bottom: 1px solid #dce5e4; }
+nav { display: flex; gap: 8px; }
+nav a { color: #526263; text-decoration: none; padding: 8px 12px; border-radius: 6px; }
+nav a.router-link-active { color: #08796e; background: #e4f4ef; }
+button { font: inherit; cursor: pointer; }
+.health { background: #fff; border: 1px solid #dce5e4; padding: 8px 12px; border-radius: 6px; }
+.content { max-width: 1050px; margin: 48px auto; padding: 0 20px; }
+.panel { background: #fff; border: 1px solid #dce5e4; border-radius: 12px; padding: 32px; }
+.eyebrow { color: #08796e; font-size: 13px; font-weight: 600; }
+h1 { font-size: 32px; margin: 12px 0; }
+p { line-height: 1.7; }
+.muted { color: #637879; }
+.modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
+.modes span { background: #eff4f3; border-radius: 6px; padding: 8px 14px; }
+.flow { height: 340px; border: 1px solid #dce5e4; border-radius: 8px; overflow: hidden; }

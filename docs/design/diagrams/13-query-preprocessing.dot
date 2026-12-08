@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="生成前查询预处理", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+U [label="已提交 Query / 授权引用 / 会话摘要", shape=box, fillcolor="#e9f5f1"];
+A [label="身份 / 应用绑定 / 显式范围校验", shape=box, fillcolor="#f4f8fa"];
+N [label="规范化 / 保护实体与条件", shape=box, fillcolor="#f4f8fa"];
+T [label="检索任务是否明确简单?", shape=diamond, fillcolor="#fff4de"];
+F [label="精确 / 文件 / 原始问题检索计划", shape=box, fillcolor="#f4f8fa"];
+C [label="可选小模型: 指代 / 改写 / 拆解 / 槽\n位", shape=box, fillcolor="#f4f8fa"];
+V [label="计划与约束校验通过?", shape=diamond, fillcolor="#fff4de"];
+G [label="保留原问题回退或最小澄清", shape=box, fillcolor="#f4f8fa"];
+P [label="授权子查询 / 路由 / 预算", shape=box, fillcolor="#e9f5f1"];
+W [label="等待用户补充", shape=box, fillcolor="#f4f8fa"];
+R [label="多路召回与证据组装", shape=box, fillcolor="#e9f5f1"];
+U -> A [label=""];
+A -> N [label=""];
+N -> T [label=""];
+T -> F [label="是"];
+T -> C [label="否"];
+C -> V [label=""];
+V -> G [label="否"];
+V -> P [label="是"];
+F -> P [label=""];
+G -> P [label="可安全检索"];
+G -> W [label="关键信息缺失"];
+P -> R [label=""];
+}

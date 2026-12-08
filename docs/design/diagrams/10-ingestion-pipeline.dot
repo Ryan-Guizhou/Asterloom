@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="知识入库主干", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+S [label="Source / Attachment", shape=box, fillcolor="#f4f8fa"];
+A [label="Source identity / raw immutable snap\nshot", shape=box, fillcolor="#f4f8fa"];
+P [label="Parse IR / source mapping", shape=box, fillcolor="#f4f8fa"];
+C [label="Clean / quality / dedup", shape=box, fillcolor="#f4f8fa"];
+K [label="Structure-aware chunk", shape=box, fillcolor="#f4f8fa"];
+E [label="Contextual enrichment", shape=box, fillcolor="#e9f5f1"];
+V [label="Embedding / lexical / document index", shape=box, fillcolor="#f4f8fa"];
+Q [label="Complete and valid?", shape=diamond, fillcolor="#fff4de"];
+I [label="Publish active generation", shape=box, fillcolor="#e9f5f1"];
+F [label="Keep old generation / retry", shape=box, fillcolor="#f4f8fa"];
+S -> A [label=""];
+A -> P [label=""];
+P -> C [label=""];
+C -> K [label=""];
+K -> E [label=""];
+E -> V [label=""];
+V -> Q [label=""];
+Q -> I [label="yes"];
+Q -> F [label="no"];
+}

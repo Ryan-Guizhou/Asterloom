@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="Maven 编译依赖", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+S [label="agent-server", shape=box, fillcolor="#f4f8fa"];
+P [label="agent-platform", shape=box, fillcolor="#f4f8fa"];
+I [label="agent-intelligence", shape=box, fillcolor="#f4f8fa"];
+K [label="agent-knowledge", shape=box, fillcolor="#f4f8fa"];
+E [label="agent-extension", shape=box, fillcolor="#f4f8fa"];
+R [label="agent-runtime", shape=box, fillcolor="#f4f8fa"];
+Q [label="agent-quality", shape=box, fillcolor="#f4f8fa"];
+C [label="agent-common", shape=box, fillcolor="#f4f8fa"];
+S -> P [label=""];
+S -> I [label=""];
+S -> K [label=""];
+S -> E [label=""];
+S -> R [label=""];
+S -> Q [label=""];
+P -> C [label=""];
+I -> C [label=""];
+K -> C [label=""];
+E -> C [label=""];
+R -> C [label=""];
+Q -> C [label=""];
+}

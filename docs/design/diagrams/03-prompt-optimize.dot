@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="提示词优化与发布", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+A [label="原提示词 + 优化目标", shape=box, fillcolor="#f4f8fa"];
+B [label="候选生成", shape=box, fillcolor="#f4f8fa"];
+C [label="语法 / 变量 / Schema / 约束检查", shape=box, fillcolor="#f4f8fa"];
+D [label="Diff 与用户预览", shape=box, fillcolor="#f4f8fa"];
+E [label="更新本地草稿", shape=box, fillcolor="#f4f8fa"];
+F [label="候选模板版本", shape=box, fillcolor="#f4f8fa"];
+G [label="固定评测集 A/B", shape=box, fillcolor="#f4f8fa"];
+H [label="质量与预算达标?", shape=diamond, fillcolor="#fff4de"];
+I [label="授权发布", shape=box, fillcolor="#e9f5f1"];
+J [label="保留候选或调整", shape=box, fillcolor="#f4f8fa"];
+A -> B [label=""];
+B -> C [label=""];
+C -> D [label=""];
+D -> E [label="Client 接受"];
+D -> F [label="Studio 保存"];
+F -> G [label=""];
+G -> H [label=""];
+H -> I [label="是"];
+H -> J [label="否"];
+}

@@ -1,0 +1,10 @@
+flowchart LR
+    A["Run / Task / Target path"] --> B["Authorized rules and bound release"]
+    B --> C["Import adapter / normalized scope"]
+    C --> D["Match repository and directory"]
+    D --> E["Dedup / precedence / conflict"]
+    E --> F{"Blocking conflict?"}
+    F -->|yes| G["Report conflict / wait for clarification"]
+    F -->|no| H["RuleSnapshot + ContextBuilder"]
+    H --> I["Model decision"]
+    I --> J["Tool policy and verifier"]

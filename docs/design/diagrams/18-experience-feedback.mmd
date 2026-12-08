@@ -1,0 +1,14 @@
+flowchart LR
+    A["Completed or failed Run"] --> B["Verification / feedback"]
+    B --> C["Extract Candidate"]
+    C --> D["Dedup / source / scope / risk"]
+    D --> E["User review"]
+    E --> K["Knowledge or Memory"]
+    E --> S["Skill or Prompt candidate"]
+    E --> W["Workflow draft"]
+    E --> T["Evaluation cases"]
+    K --> R["Regression"]
+    S --> R
+    W --> R
+    T --> R
+    R --> P["Authorized publish and reuse"]

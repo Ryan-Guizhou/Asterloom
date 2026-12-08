@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="规则加载与冲突处理", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+A [label="Run / Task / Target path", shape=box, fillcolor="#f4f8fa"];
+B [label="Authorized rules and bound release", shape=box, fillcolor="#f4f8fa"];
+C [label="Import adapter / normalized scope", shape=box, fillcolor="#f4f8fa"];
+D [label="Match repository and directory", shape=box, fillcolor="#f4f8fa"];
+E [label="Dedup / precedence / conflict", shape=box, fillcolor="#f4f8fa"];
+F [label="Blocking conflict?", shape=diamond, fillcolor="#fff4de"];
+G [label="Report conflict / wait for clarifica\ntion", shape=box, fillcolor="#f4f8fa"];
+H [label="RuleSnapshot + ContextBuilder", shape=box, fillcolor="#e9f5f1"];
+I [label="Model decision", shape=box, fillcolor="#f4f8fa"];
+J [label="Tool policy and verifier", shape=box, fillcolor="#f4f8fa"];
+A -> B [label=""];
+B -> C [label=""];
+C -> D [label=""];
+D -> E [label=""];
+E -> F [label=""];
+F -> G [label="yes"];
+F -> H [label="no"];
+H -> I [label=""];
+I -> J [label=""];
+}

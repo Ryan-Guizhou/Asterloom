@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="应用与资产关系", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+WORKSPACE [label="WORKSPACE", shape=box, fillcolor="#f4f8fa"];
+APPLICATION [label="APPLICATION", shape=box, fillcolor="#f4f8fa"];
+ASSET [label="ASSET", shape=box, fillcolor="#f4f8fa"];
+APP_RELEASE [label="APP_RELEASE", shape=box, fillcolor="#f4f8fa"];
+RELEASE_BINDING [label="RELEASE_BINDING", shape=box, fillcolor="#f4f8fa"];
+ASSET_VERSION [label="ASSET_VERSION", shape=box, fillcolor="#f4f8fa"];
+CHAT_SESSION [label="CHAT_SESSION", shape=box, fillcolor="#f4f8fa"];
+RUN [label="RUN", shape=box, fillcolor="#f4f8fa"];
+CONNECTION [label="CONNECTION", shape=box, fillcolor="#f4f8fa"];
+WORKSPACE -> APPLICATION [label="owns", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+WORKSPACE -> ASSET [label="owns", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+APPLICATION -> APP_RELEASE [label="publishes", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+APP_RELEASE -> RELEASE_BINDING [label="resolves", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+ASSET -> ASSET_VERSION [label="versions", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+ASSET_VERSION -> RELEASE_BINDING [label="references", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+APPLICATION -> CHAT_SESSION [label="serves", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+CHAT_SESSION -> RUN [label="contains", dir=none, taillabel="0..1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+APP_RELEASE -> RUN [label="executes", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+WORKSPACE -> CONNECTION [label="configures", dir=none, taillabel="1", headlabel="0..*", labeldistance=1.6, labelangle=20];
+}

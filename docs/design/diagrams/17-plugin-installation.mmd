@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant U as User
+    participant M as Marketplace
+    participant I as InstallationService
+    participant C as MCP and Skill Adapters
+    participant R as Capability Registry
+    U->>M: Select version
+    M->>I: Validate manifest and dependencies
+    I-->>U: Show scopes and missing config
+    U->>I: Authorize and bind credential
+    I->>C: Connect / parse / test
+    C-->>I: Verified capability schema
+    I->>R: Activate installation
+    R-->>U: Available to Agent and Workflow

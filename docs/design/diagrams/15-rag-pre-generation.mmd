@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant RT as Agent Runtime / Workflow / Ask
+    participant K as KnowledgeRetriever
+    participant Q as QueryPreprocessor
+    participant I as Authorized Index / Source
+    participant M as ModelGateway
+    participant C as ContextBuilder
+    RT->>K: search(request, principal, budget)
+    K->>K: resolve authorized scope and index generation
+    K->>Q: normalize / route / plan subqueries
+    opt semantic preprocessing needed
+        Q->>M: bounded structured rewrite / decomposition
+        M-->>Q: candidate query plan
+    end
+    Q-->>K: validated plan or safe fallback
+    K->>I: bounded lexical / exact / document queries
+    opt dense recall enabled
+        K->>M: batch query embeddings
+        M-->>K: compatible vectors
+        K->>I: authorized vector retrieval
+    end
+    I-->>K: per-channel ranked candidates
+    opt rerank enabled
+        K->>M: rerank fused candidates per subquery
+        M-->>K: ranked candidate IDs
+    end
+    K->>K: resolve source spans / coverage / bounded repair
+    K-->>RT: EvidencePack + status + traceId
+    opt answer generation needed
+        RT->>C: assemble authorized evidence within token budget
+        C-->>RT: final context + retained evidence IDs
+        RT->>M: answer generation with evidence
+        M-->>RT: answer and citation IDs
+    end

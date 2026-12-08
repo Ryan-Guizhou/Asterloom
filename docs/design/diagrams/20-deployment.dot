@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="单服务部署拓扑", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+B [label="Browser Client and Studio", shape=box, fillcolor="#f4f8fa"];
+A [label="One Spring Boot Service / Vue Assets", shape=box, fillcolor="#f4f8fa"];
+D [label="PostgreSQL + pgvector", shape=cylinder, fillcolor="#f4f8fa"];
+F [label="Mounted Files / Optional S3", shape=cylinder, fillcolor="#f4f8fa"];
+R [label="Redis", shape=cylinder, fillcolor="#f4f8fa"];
+M [label="Model Providers", shape=box, fillcolor="#f4f8fa"];
+C [label="Remote MCP / APIs", shape=box, fillcolor="#f4f8fa"];
+W [label="Controlled Ephemeral Sandbox", shape=box, fillcolor="#f4f8fa"];
+O [label="OCR / Document Parser", shape=box, fillcolor="#f4f8fa"];
+B -> A [label=""];
+A -> D [label=""];
+A -> F [label=""];
+A -> R [label="optional", style=dashed];
+A -> M [label=""];
+A -> C [label=""];
+A -> W [label=""];
+A -> O [label="optional", style=dashed];
+}

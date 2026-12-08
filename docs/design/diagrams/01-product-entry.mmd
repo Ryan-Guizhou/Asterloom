@@ -1,0 +1,11 @@
+flowchart TB
+    U["普通用户"] --> C["AI Client /client"]
+    D["应用开发者"] --> S["Agent Studio /studio"]
+    C --> A["已发布应用目录 / 默认助手"]
+    S --> B["应用构建 / 调试 / 评测 / 发布"]
+    B --> A
+    A --> R["统一 Run API"]
+    S --> R
+    R --> H["Agent Harness / Workflow Runtime"]
+    H --> Z["模型 / Prompt / Context / Memory / RAG / Skill / MCP / Tools"]
+    H --> Q["Trace / Evaluation / Experience"]

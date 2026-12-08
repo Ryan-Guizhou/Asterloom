@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="复杂问题拆解及补查", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+P [label="复杂问题 / 已校验子查询", shape=box, fillcolor="#f4f8fa"];
+A [label="Q1 表结构与字段", shape=box, fillcolor="#f4f8fa"];
+B [label="Q2 网关缓存与权限", shape=box, fillcolor="#f4f8fa"];
+C [label="Q3 使用已核验字段查接口依赖", shape=box, fillcolor="#f4f8fa"];
+D [label="Q4 部署兼容与迁移", shape=box, fillcolor="#f4f8fa"];
+M [label="按子问题合并证据", shape=box, fillcolor="#e9f5f1"];
+V [label="必需证据已覆盖?", shape=diamond, fillcolor="#fff4de"];
+OUT [label="完整证据包 / 供模型分析", shape=box, fillcolor="#e9f5f1"];
+X [label="只补查缺口 / 保持硬过滤", shape=box, fillcolor="#f4f8fa"];
+PART [label="部分证据 / 缺口与冲突", shape=box, fillcolor="#e9f5f1"];
+P -> A [label=""];
+P -> B [label=""];
+A -> C [label=""];
+A -> D [label=""];
+B -> D [label=""];
+C -> M [label=""];
+D -> M [label=""];
+B -> M [label=""];
+M -> V [label=""];
+V -> OUT [label="是"];
+V -> X [label="缺失且有预算"];
+X -> M [label=""];
+V -> PART [label="耗尽或无进展"];
+}

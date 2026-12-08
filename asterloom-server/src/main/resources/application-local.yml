@@ -1,0 +1,7 @@
+# Local bootstrap does not require a database, credentials or external services.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  flyway:
+    enabled: false

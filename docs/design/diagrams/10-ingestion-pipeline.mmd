@@ -1,0 +1,10 @@
+flowchart LR
+    S["Source / Attachment"] --> A["Source identity / raw immutable snapshot"]
+    A --> P["Parse IR / source mapping"]
+    P --> C["Clean / quality / dedup"]
+    C --> K["Structure-aware chunk"]
+    K --> E["Contextual enrichment"]
+    E --> V["Embedding / lexical / document index"]
+    V --> Q{"Complete and valid?"}
+    Q -->|yes| I["Publish active generation"]
+    Q -->|no| F["Keep old generation / retry"]

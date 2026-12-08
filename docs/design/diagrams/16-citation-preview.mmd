@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as AI Client / Studio
+    participant A as Runtime / Ask coordinator
+    participant R as KnowledgeRetriever
+    participant M as Answer Model
+    participant F as Evidence and File Resolver
+    C->>A: submitted query / authorized refs
+    A->>R: search with principal and budget
+    R-->>A: EvidencePack / original locators / status
+    A->>A: context budget and retained evidence IDs
+    A->>M: authorized evidence and user question
+    M-->>A: answer delta and short evidence IDs
+    A-->>C: streamed answer with provisional markers
+    A->>F: validate used evidence IDs / version / access
+    F-->>A: validated citation map and file refs
+    A-->>C: final message and citation mapping
+    C->>F: open citation or file ref
+    F->>F: recheck current permission and retained revision
+    F-->>C: authorized preview / locator / unavailable reason

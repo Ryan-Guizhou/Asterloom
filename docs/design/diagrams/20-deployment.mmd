@@ -1,0 +1,9 @@
+flowchart LR
+    B["Browser Client and Studio"] --> A["One Spring Boot Service / Vue Assets"]
+    A --> D[("PostgreSQL + pgvector")]
+    A --> F[("Mounted Files / Optional S3")]
+    A -. optional .-> R[("Redis")]
+    A --> M["Model Providers"]
+    A --> C["Remote MCP / APIs"]
+    A --> W["Controlled Ephemeral Sandbox"]
+    A -. optional .-> O["OCR / Document Parser"]

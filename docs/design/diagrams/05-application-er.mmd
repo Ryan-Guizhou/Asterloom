@@ -1,0 +1,11 @@
+erDiagram
+    WORKSPACE ||--o{ APPLICATION : owns
+    WORKSPACE ||--o{ ASSET : owns
+    APPLICATION ||--o{ APP_RELEASE : publishes
+    APP_RELEASE ||--o{ RELEASE_BINDING : resolves
+    ASSET ||--o{ ASSET_VERSION : versions
+    ASSET_VERSION ||--o{ RELEASE_BINDING : references
+    APPLICATION ||--o{ CHAT_SESSION : serves
+    CHAT_SESSION o|--o{ RUN : contains
+    APP_RELEASE ||--o{ RUN : executes
+    WORKSPACE ||--o{ CONNECTION : configures

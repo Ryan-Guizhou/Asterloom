@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">单服务八模块技术架构</title><desc id="desc">八个 Maven 后端模块、两个前端入口、一个业务进程，RAG 独立知识引擎。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8297A4"/></marker><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D7E1E5"/></pattern></defs><g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="44" y="57" font-size="32" font-weight="700" fill="#172832" text-anchor="start">Agent Platform · 技术架构</text>
+<text x="46" y="90" font-size="18" font-weight="400" fill="#627481" text-anchor="start">一个 Spring Boot 业务服务 / 8 个 Maven 模块 / 双前端布局</text>
+<rect x="1320" y="32" width="232" height="32" rx="8" fill="#E8F6F2" stroke="#B6DDD3" stroke-width="1.4"/>
+<text x="1436.0" y="54" font-size="17" font-weight="500" fill="#087D71" text-anchor="middle">V3 设计 · 未实现</text>
+<rect x="44" y="118" width="492" height="80" rx="12" fill="#F5F8FA" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="60" y="149" font-size="22" font-weight="600" fill="#172832" text-anchor="start">AI Client</text>
+<text x="60" y="178" font-size="17" font-weight="400" fill="#627481" text-anchor="start">使用已发布应用</text>
+<path d="M290 198 L290 224" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="554" y="118" width="492" height="80" rx="12" fill="#F5F8FA" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="570" y="149" font-size="22" font-weight="600" fill="#172832" text-anchor="start">Agent Studio</text>
+<text x="570" y="178" font-size="17" font-weight="400" fill="#627481" text-anchor="start">构建、调试、评测、发布</text>
+<path d="M800 198 L800 224" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1064" y="118" width="492" height="80" rx="12" fill="#F5F8FA" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="1080" y="149" font-size="22" font-weight="600" fill="#172832" text-anchor="start">OpenAPI / MCP Server</text>
+<text x="1080" y="178" font-size="17" font-weight="400" fill="#627481" text-anchor="start">外部集成与触发</text>
+<path d="M1310 198 L1310 224" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="44" y="224" width="1512" height="524" rx="16" fill="#F9FBFC" stroke="#ADBDC5" stroke-width="1.4"/>
+<text x="64" y="253" font-size="17" font-weight="700" fill="#087D71" text-anchor="start">Spring Boot 单体进程</text>
+<rect x="64" y="270" width="1472" height="62" rx="10" fill="#EDF4FE" stroke="#B9D2F0" stroke-width="1.4"/>
+<text x="84" y="309" font-size="23" font-weight="700" fill="#265E9C" text-anchor="start">agent-server</text>
+<text x="290" y="309" font-size="20" font-weight="400" fill="#172832" text-anchor="start">REST / SSE · 鉴权入口 · 应用服务协调 · Spring Bean 装配</text>
+<path d="M800 332 L800 351" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="64" y="351" width="345" height="121" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="80" y="382" font-size="22" font-weight="600" fill="#172832" text-anchor="start">agent-platform</text>
+<text x="80" y="411" font-size="17" font-weight="400" fill="#627481" text-anchor="start">空间 / 应用 / 发布</text>
+<text x="80" y="437" font-size="17" font-weight="400" fill="#627481" text-anchor="start">权限 / 凭证 / 文件</text>
+<rect x="427" y="351" width="537" height="121" rx="12" fill="#FFFFFF" stroke="#B9D2F0" stroke-width="1.4"/>
+<text x="443" y="382" font-size="22" font-weight="600" fill="#265E9C" text-anchor="start">agent-runtime</text>
+<text x="443" y="411" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Chat · Plan · ReAct · Multi-Agent</text>
+<text x="443" y="437" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Workflow / Chatflow · Run / Task / Checkpoint</text>
+<rect x="982" y="351" width="554" height="121" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="998" y="382" font-size="22" font-weight="600" fill="#172832" text-anchor="start">agent-quality</text>
+<text x="998" y="411" font-size="17" font-weight="400" fill="#627481" text-anchor="start">评测 / Trace / 反馈 / 回归</text>
+<text x="998" y="437" font-size="17" font-weight="400" fill="#627481" text-anchor="start">经验候选 → Knowledge / Skill / Workflow</text>
+<path d="M695 472 L695 493" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="64" y="493" width="345" height="168" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="80" y="524" font-size="21" font-weight="600" fill="#172832" text-anchor="start">agent-intelligence</text>
+<text x="80" y="553" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Model Gateway / Prompt</text>
+<text x="80" y="579" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Intent / Context / Memory</text>
+<text x="80" y="605" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Rules / AGENTS.md / CLAUDE.md</text>
+<rect x="427" y="493" width="537" height="168" rx="12" fill="#E8F6F2" stroke="#91C8BB" stroke-width="1.4"/>
+<text x="443" y="524" font-size="22" font-weight="600" fill="#087D71" text-anchor="start">agent-knowledge  ·  核心</text>
+<text x="443" y="553" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Ingestion：多源 → IR → 增强 → 索引</text>
+<text x="443" y="579" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Retrieval：预处理 → 召回 → 证据</text>
+<text x="443" y="605" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Document / Evidence / FileRef / ACL</text>
+<rect x="982" y="493" width="554" height="168" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="998" y="524" font-size="22" font-weight="600" fill="#172832" text-anchor="start">agent-extension</text>
+<text x="998" y="553" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Skill / Tool / MCP / Marketplace</text>
+<text x="998" y="579" font-size="17" font-weight="400" fill="#627481" text-anchor="start">Capability Registry / Sandbox Adapter</text>
+<text x="998" y="605" font-size="17" font-weight="400" fill="#627481" text-anchor="start">动态授权、连接、能力发现</text>
+<rect x="64" y="681" width="1472" height="48" rx="8" fill="#EEF2F5" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="84" y="712" font-size="20" font-weight="600" fill="#172832" text-anchor="start">agent-common</text>
+<text x="290" y="712" font-size="18" font-weight="400" fill="#627481" text-anchor="start">最小跨模块契约、值对象与公共类型；不存放跨域持久化实现</text>
+<path d="M800 748 L800 765" fill="none" stroke="#8297A4" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="44" y="765" width="369" height="78" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="60" y="796" font-size="20" font-weight="600" fill="#172832" text-anchor="start">PostgreSQL + pgvector</text>
+<text x="60" y="825" font-size="17" font-weight="400" fill="#627481" text-anchor="start">关系数据、全文、向量</text>
+<rect x="425" y="765" width="369" height="78" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="441" y="796" font-size="20" font-weight="600" fill="#172832" text-anchor="start">文件 / S3 可选</text>
+<text x="441" y="825" font-size="17" font-weight="400" fill="#627481" text-anchor="start">原文、IR、Skill、产物</text>
+<rect x="806" y="765" width="369" height="78" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="822" y="796" font-size="20" font-weight="600" fill="#172832" text-anchor="start">模型 / MCP / API</text>
+<text x="822" y="825" font-size="17" font-weight="400" fill="#627481" text-anchor="start">外部服务与连接</text>
+<rect x="1187" y="765" width="369" height="78" rx="12" fill="#FFFFFF" stroke="#D7E1E5" stroke-width="1.4"/>
+<text x="1203" y="796" font-size="20" font-weight="600" fill="#172832" text-anchor="start">临时隔离环境</text>
+<text x="1203" y="825" font-size="17" font-weight="400" fill="#627481" text-anchor="start">沙箱；Redis 按需</text>
+<path d="M44 860 L1556 860" fill="none" stroke="#D7E1E5" stroke-width="1.8"/>
+<text x="44" y="884" font-size="15" font-weight="400" fill="#627481" text-anchor="start">箭头为逻辑调用与数据流，并非 Maven 编译依赖；编译依赖以正文 §7.1 为准。</text>
+</g></svg>

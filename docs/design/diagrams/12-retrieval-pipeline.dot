@@ -1,0 +1,34 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="检索主干及证据输出", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+Q [label="Query / @File / context", shape=box, fillcolor="#e9f5f1"];
+P [label="Authorized scope / version / profile", shape=box, fillcolor="#f4f8fa"];
+U [label="Query preprocessing / subqueries", shape=box, fillcolor="#f4f8fa"];
+D [label="Document / exact file recall", shape=box, fillcolor="#f4f8fa"];
+V [label="Dense / lexical / exact / FAQ recall", shape=box, fillcolor="#f4f8fa"];
+X [label="Optional authorized external\nretrieval", shape=box, fillcolor="#f4f8fa"];
+DOC [label="DocumentHit / FileRef", shape=box, fillcolor="#f4f8fa"];
+F [label="Evidence candidate fusion and dedup", shape=box, fillcolor="#e9f5f1"];
+R [label="Rerank per subquery", shape=box, fillcolor="#f4f8fa"];
+E [label="Resolve original spans / parent-child\nexpansion", shape=box, fillcolor="#f4f8fa"];
+C [label="Evidence coverage sufficient?", shape=diamond, fillcolor="#fff4de"];
+O [label="EvidencePack / coverage / status", shape=box, fillcolor="#e9f5f1"];
+B [label="Optional context assembly and\ngeneration", shape=box, fillcolor="#e9f5f1"];
+Q -> P [label=""];
+P -> U [label=""];
+U -> D [label=""];
+U -> V [label=""];
+U -> X [label=""];
+D -> DOC [label=""];
+D -> V [label="Focused document search"];
+V -> F [label=""];
+X -> F [label=""];
+F -> R [label=""];
+R -> E [label=""];
+E -> C [label=""];
+C -> U [label="Need repair within budget"];
+C -> O [label="Sufficient or stop"];
+DOC -> O [label=""];
+O -> B [label=""];
+}

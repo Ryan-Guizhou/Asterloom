@@ -1,0 +1,23 @@
+flowchart TD
+    U["Run Request"] --> I["Intent / Mode / Application Resolution"]
+    I --> B["Policy + Budget"]
+    B --> D{"Execution Strategy"}
+    D -->|Direct| PRE["Query preprocessing / optional RAG"]
+    PRE --> L["LLM Answer"]
+    D -->|Plan or complex Agent| P["Planner and Task Contract"]
+    D -->|Simple Agent| R["ReAct"]
+    D -->|Workflow| W["Graph Scheduler"]
+    P -->|Explicit Plan mode| A["Plan artifact / awaiting execution approval"]
+    P -->|Agent complex task| S["Ready Task Scheduler"]
+    S --> R
+    R --> T["Context + RAG evidence + Capability + Model"]
+    T --> O["Tool call / Observation"]
+    O -->|continue| T
+    T -->|candidate result| V["Verification"]
+    W --> V
+    V -->|task done with remaining tasks| S
+    V -->|recoverable gap| X["Bounded retry / Replan"]
+    X --> S
+    V -->|sufficient| F["Artifact / Answer / Event"]
+    V -->|not recoverable| E["Blocked or Failed"]
+    L --> F

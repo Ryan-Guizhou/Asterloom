@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.26", ranksep="0.45", fontname="Noto Sans CJK SC", fontsize=20, labelloc=t, label="经验沉淀及回归", splines=polyline];
+node [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled", color="#c3d4dd", fillcolor="#f4f8fa", fontcolor="#243747", margin="0.16,0.10", penwidth=1.2];
+edge [fontname="Noto Sans CJK SC", fontsize=10, color="#718b9b", fontcolor="#334d5c", arrowsize=0.72, penwidth=1.05];
+A [label="Completed or failed Run", shape=box, fillcolor="#f4f8fa"];
+B [label="Verification / feedback", shape=box, fillcolor="#f4f8fa"];
+C [label="Extract Candidate", shape=box, fillcolor="#f4f8fa"];
+D [label="Dedup / source / scope / risk", shape=box, fillcolor="#f4f8fa"];
+E [label="User review", shape=box, fillcolor="#f4f8fa"];
+K [label="Knowledge or Memory", shape=box, fillcolor="#f4f8fa"];
+S [label="Skill or Prompt candidate", shape=box, fillcolor="#f4f8fa"];
+W [label="Workflow draft", shape=box, fillcolor="#f4f8fa"];
+T [label="Evaluation cases", shape=box, fillcolor="#f4f8fa"];
+R [label="Regression", shape=box, fillcolor="#f4f8fa"];
+P [label="Authorized publish and reuse", shape=box, fillcolor="#e9f5f1"];
+A -> B [label=""];
+B -> C [label=""];
+C -> D [label=""];
+D -> E [label=""];
+E -> K [label=""];
+E -> S [label=""];
+E -> W [label=""];
+E -> T [label=""];
+K -> R [label=""];
+S -> R [label=""];
+W -> R [label=""];
+T -> R [label=""];
+R -> P [label=""];
+}

@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant E as Client Editor
+    participant A as Input Assistant
+    participant P as Policy and Template Search
+    participant M as Fast Model
+    E->>E: typing, compositionend, debounce
+    E->>A: draftRevision, cursor, prefix, permitted context refs
+    A->>P: authorize references and find deterministic candidates
+    alt local or template match sufficient
+        P-->>A: candidate
+    else permitted LLM completion
+        A->>M: minimal draft + limited context, no tools
+        M-->>A: short continuation
+    end
+    A-->>E: suggestion + revision + replace range
+    E->>E: discard stale results, preview only
+    E->>E: Tab accepts / Esc dismisses / user explicitly sends
