@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Asterloom — Weave Intelligence. Create Possibilities.</title>
+<desc id="desc">Dark midnight-blue banner with a woven blue-violet star emblem and the product name; unified agent development and runtime platform.</desc>
+<defs>
+<linearGradient id="ribbon-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60A5FA"/><stop offset=".48" stop-color="#6366F1"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+<linearGradient id="ribbon-b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#93C5FD"/><stop offset=".55" stop-color="#818CF8"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="ribbon-c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C4B5FD"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F172A"/><stop offset=".6" stop-color="#101932"/><stop offset="1" stop-color="#191439"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#4F46E5" stop-opacity=".32"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+<linearGradient id="trail"><stop stop-color="#60A5FA" stop-opacity="0"/><stop offset=".55" stop-color="#818CF8" stop-opacity=".38"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".08"/></linearGradient>
+<clipPath id="frame"><rect width="1440" height="420" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1440" height="420" rx="24" fill="url(#bg)"/>
+<ellipse cx="1110" cy="208" rx="380" ry="280" fill="url(#halo)"/>
+<g fill="none" stroke="url(#trail)">
+<ellipse cx="1120" cy="210" rx="264" ry="104" transform="rotate(-31 1120 210)" stroke-width="1.5"/>
+<ellipse cx="1120" cy="210" rx="294" ry="135" transform="rotate(25 1120 210)" stroke-width="1.1"/>
+<path d="M660 420 Q1050 65 1440 105" stroke-width="1"/>
+<path d="M775 420 Q1040 150 1440 260" stroke-width="1.2"/>
+</g>
+<g fill="#C7D2FE" opacity=".67"><circle cx="852" cy="63" r="2"/><circle cx="1001" cy="47" r="1.7"/><circle cx="1355" cy="89" r="2.8"/><circle cx="1400" cy="177" r="1.6"/><circle cx="1298" cy="357" r="2.6"/><circle cx="933" cy="340" r="2"/><circle cx="767" cy="292" r="1.8"/><circle cx="1180" cy="22" r="1.4"/></g>
+<g transform="translate(970 55) scale(1.17)"><g transform="translate(128 128)">
+<path d="M-107 32 C-109 0 -60 -43 1 -65 C64 -88 106 -75 107 -43 C108 -10 58 35 -5 57 C-66 80 -105 66 -107 32Z" fill="none" stroke="url(#ribbon-a)" stroke-width="14" stroke-linecap="round"/>
+<path d="M-61 -88 C-30 -105 14 -66 52 -3 C91 62 96 103 69 111 C39 119 -4 78 -42 15 C-81 -49 -88 -75 -61 -88Z" fill="none" stroke="url(#ribbon-c)" stroke-width="12" stroke-linecap="round"/>
+<path d="M-81 -56 C-57 -83 7 -63 62 -22 C117 20 132 64 107 83 C81 104 21 84 -35 40 C-92 -4 -106 -33 -81 -56Z" fill="none" stroke="url(#ribbon-b)" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+<!-- Foreground ribbon segment creates the woven crossing. -->
+<path d="M-107 32 C-109 5 -75 -29 -32 -51" fill="none" stroke="url(#ribbon-a)" stroke-width="14" stroke-linecap="round"/>
+<path d="M0 -61 C9 -23 24 -9 62 0 C24 9 9 23 0 61 C-9 23 -24 9 -62 0 C-24 -9 -9 -23 0 -61Z" fill="#F8FAFC"/>
+<g fill="#A5B4FC" stroke="#EEF2FF" stroke-width="1.8"><circle cx="-61" cy="-88" r="7"/><circle cx="107" cy="-43" r="7"/><circle cx="-107" cy="32" r="7"/><circle cx="69" cy="111" r="7"/><circle cx="107" cy="83" r="6"/></g>
+</g></g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="78" y="89" font-size="15" letter-spacing="4.6" font-weight="600" fill="#A5B4FC">THE INTELLIGENT CONSTELLATION</text>
+<text x="72" y="185" font-size="96" font-weight="700" letter-spacing="-4" fill="#F8FAFC">Asterloom</text>
+<text x="78" y="233" font-size="29" font-weight="600" fill="#D6D3FF">Weave Intelligence. Create Possibilities.</text>
+<text x="78" y="274" font-size="22" fill="#B8C5DE">Unified Agent Development &amp; Runtime Platform</text>
+<path d="M78 307 H710" stroke="#A5B4FC" stroke-opacity=".22"/>
+<text x="78" y="344" font-size="18" letter-spacing="1.1" fill="#A5B4FC">CHAT  /  PLAN  /  WORKFLOW  /  AGENT</text>
+<text x="78" y="374" font-size="15" letter-spacing="1.4" fill="#94A3B8">WEB  /  CLI  /  IDE  /  API</text>
+</g>
+</g>
+</svg>

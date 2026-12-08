@@ -2,7 +2,7 @@
 
 English | [简体中文](roadmap_zh-CN.md)
 
-The current product version is **1.0.0**. This file records the scope of each version. Add later capabilities under a new version heading.
+The target product version is **1.0.0**. The repository is at S0 initialization (`1.0.0-SNAPSHOT`); this roadmap describes planned scope, not released capabilities. Add later capabilities under a new version heading.
 
 Detailed design: [Agent Platform V3](design/Agent-Platform-V3-Complete-Design.md).
 
@@ -81,4 +81,6 @@ Training a foundation model, loading arbitrary JARs at runtime, splitting the ba
 
 ## Later versions
 
-Add new product capabilities here, each under its own version heading.
+The long-term product direction is one shared runtime across Web, CLI, IDE extensions and APIs. Asterloom CLI, Asterloom for IntelliJ IDEA / VS Code and Asterloom SDK are future directions. Their authentication, local execution boundaries, shared resource contracts and delivery scope require technical review before assigning a version. These are not 1.0.0 commitments.
+
+Add new product capabilities here under their own version headings after review.

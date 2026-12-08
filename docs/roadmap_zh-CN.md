@@ -2,7 +2,7 @@
 
 [English](roadmap.md) | 简体中文
 
-当前产品版本是 **1.0.0**。本文件记录每个版本的范围。之后的能力在新的版本标题下追加。
+目标产品版本为 **1.0.0**。仓库处于 S0 工程初始化阶段（`1.0.0-SNAPSHOT`）；本路线图描述规划范围，而非已发布功能。之后的能力在新的版本标题下追加。
 
 详细设计：[Agent Platform V3](design/Agent-Platform-V3-Complete-Design.md)。
 
@@ -81,4 +81,6 @@
 
 ## 后续版本
 
-新的产品能力写在这里，每个版本使用自己的标题。
+长期产品方向是在 Web、CLI、IDE 插件与 API 之间共享统一运行时。Asterloom CLI、Asterloom for IntelliJ IDEA / VS Code 和 Asterloom SDK 属于后续方向，认证方式、本地执行边界、共享资源契约和交付范围需评审后再确定版本，不属于 1.0.0 交付承诺。
+
+新的产品能力在评审后追加到这里，每个版本使用自己的标题。
