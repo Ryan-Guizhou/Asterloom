@@ -1,85 +1,82 @@
-# Asterloom
+<div align="center">
 
-English | [简体中文](README_zh-CN.md)
+![Asterloom 星织 — 编织智能，创造无限可能](docs/brand/banner.svg)
 
-Asterloom is a self-hosted platform for AI application developers and enterprise engineering teams. One runtime and a shared set of resources are used to build autonomous agents, deterministic workflows, and knowledge applications grounded in evidence.
+**统一 Agent 研发与运行平台。**
 
-**Version:** 1.0.0 (`1.0.0-SNAPSHOT`). Product scope is recorded in the [roadmap](docs/roadmap.md). The detailed design is in [Agent Platform V3](docs/design/Agent-Platform-V3-Complete-Design.md).
+简体中文 | [English](README.en.md) · [快速开始](QUICKSTART.md) · [路线图](ROADMAP.md) · [技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
 
-## Product
+[![License: MIT](https://img.shields.io/badge/License-MIT-6366F1)](LICENSE)
 
-| Area | 1.0.0 |
+</div>
+
+<!-- doc-section:overview -->
+## 项目介绍
+
+Asterloom（星织）是面向 AI 应用开发者与企业研发团队的开源、可私有化 Agent 研发平台。项目旨在通过统一运行时连接模型、知识、记忆、技能与工具，使开发者无需重复建设底层基础设施，就能构建自主智能体、确定性工作流和以证据为基础的智能应用。
+
+**一个智能内核，多种运行模式，融入每一个工作空间。**
+
+<!-- doc-section:story -->
+## 为什么叫 Asterloom？
+
+Asterloom 由 *Aster*（星辰）与 *Loom*（织机）组成。每一颗星辰都独自发光，星辰之间的连接却能形成指引人们探索未知的星座。智能亦如此：模型提供推理能力，知识提供证据，记忆延续上下文，技能沉淀专业经验，工具赋予行动能力。Asterloom 希望将这些独立能力编织成一个有序的智能系统。
+
+Logo 的中心星核代表共享运行时，交织的轨道代表编排与上下文，轨道节点代表可复用能力。**编织智能，创造无限可能。**
+
+我们坚持智能可组合、统一运行时、开放生态、上下文与证据优先、可控自主性，以及跨客户端复用的设计理念。
+
+<!-- doc-section:capabilities -->
+## 产品方向
+
+以下是 **1.0.0 设计目标**，并非已实现的功能清单。
+
+| 能力 | 目标 |
 | --- | --- |
-| AI Client | Auto, Chat, Plan, and Agent; workflow entry, attachments, and citations |
-| Studio | Agent, Workflow, and Chatflow; Vue Flow canvas; application versions and release |
-| Intelligence | Model routing, prompts, intent, context, memory, and project rules |
-| Knowledge | Ingestion and retrieval, multi-source sync, evidence, citation, and file references |
-| Extension | Tool, Skill, MCP, marketplace, and sandbox |
-| Runtime | ReAct, planning, scheduling, multi-agent, checkpoint, approval, and workflow execution |
-| Quality | Evaluation, replay, trace, feedback, and experience reuse |
-| Platform | Account, workspace, permission, application, release, credentials, and files |
+| Chat / Auto | 多轮交互、知识检索与意图路由 |
+| Plan | 目标澄清、可编辑计划与任务拆解 |
+| Agent | 动态 ReAct、能力选择、任务委派、审批与验证 |
+| Workflow / Chatflow | 可视化图编排、确定性执行与会话工作流 |
+| RAG | 多源入库、版本化索引、查询改写与拆解、多路召回、融合、重排及授权证据 |
+| Intelligence | 模型抽象、提示词与上下文工程、记忆及项目规则（AGENTS.md、AGENT.md、CLAUDE.md、CLOUD.md） |
+| Extensions | Skill、MCP、Tool、受控执行与能力复用 |
+| Governance | 空间权限、人工审批、执行追踪、评测与审核后的反馈沉淀 |
 
-Two entries share one sign-in session and one workspace: AI Client for using published applications, Studio for building and operating them.
+AI Client 面向已发布应用的使用与智能体协作，Studio 面向应用设计、调试、评测和发布。Workflow、Chatflow 与 Agent 共用运行基础设施，同时保持确定性图执行和动态 ReAct 的各自语义。具体范围见[路线图](ROADMAP.md)，证据优先的知识检索流程见 [RAG 设计图](docs/design/assets/rag-evidence.svg)。
 
-## Architecture
+<!-- doc-section:quick-start -->
+## 快速开始
 
-![Architecture](docs/design/assets/architecture.svg)
+逐步操作、可选数据库和常见问题见 [QUICKSTART.md](QUICKSTART.md)。以下命令依据仓库现有构建与配置编写，用于启动初始化工程，而非完整的 AI 应用。
 
-One Spring Boot process, eight backend Maven modules, and one Vue 3 application with Client and Studio routes. The six domain modules compile against `asterloom-common` and do not depend on each other. `asterloom-server` composes them. Repository directories use the `asterloom-*` names.
+**环境要求：** JDK 21、Maven 3.9.x、Node.js 22.12 及以上且属于 22.x、npm。默认 `local` Profile 不需要模型密钥、数据库、Redis、Nacos 或 Docker。
 
-| Module | Responsibility |
-| --- | --- |
-| `asterloom-common` | Shared contracts, value objects, and errors |
-| `asterloom-platform` | Account, workspace, permission, application, release, credentials, and file metadata |
-| `asterloom-intelligence` | Model, prompt, intent, context, memory, and rules |
-| `asterloom-knowledge` | Source, parser, ingestion, index, retrieval, evidence, and citation |
-| `asterloom-extension` | Tool, Skill, MCP, plugin, marketplace, and sandbox |
-| `asterloom-runtime` | Session, run, ReAct, planning, task, delegation, checkpoint, Workflow, and Chatflow |
-| `asterloom-quality` | Evaluation, trace query, feedback, and experience |
-| `asterloom-server` | Boot, REST, SSE, and composition; the only executable backend module |
-| `asterloom-ui` | Vue 3, TypeScript, Client, Studio, and Vue Flow |
-| `deploy` / `docs` | Local PostgreSQL and documentation |
+克隆仓库：
+```bash
+git clone https://github.com/Ryan-Guizhou/Asterloom.git
+cd Asterloom
+```
 
-[Roadmap](docs/roadmap.md) · [RAG](docs/design/assets/rag-evidence.svg) · [Client](docs/design/assets/client.svg) · [Studio](docs/design/assets/studio.svg)
-
-## Requirements
-
-| Component | Version |
-| --- | --- |
-| Java / Maven | JDK 21, Maven 3.9.x |
-| Application | `1.0.0-SNAPSHOT`, `${revision}` in the root `pom.xml` |
-| Spring Boot | 3.5.15 |
-| Spring AI | 1.1.8 |
-| Spring AI Alibaba | 1.1.2.2; Extensions BOM 1.1.2.3 |
-| Sa-Token | 1.46.0 |
-| Frontend | Node.js 22.12+ on the 22.x line, npm, Vue 3.5.24, Vite 7.2.2, Vue Flow 1.48.2 |
-| Database | PostgreSQL 16 with pgvector; Docker Compose v2 |
-
-The default local profile starts without a model API key, Redis, Nacos, or Docker. Dependency versions live in the root POM. See [repository instructions](AGENTS.md).
-
-## Quick start
-
-From the repository root:
-
+在仓库根目录构建并启动后端：
 ```bash
 mvn -B -ntp clean verify
 java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 ```
 
-Health check: `http://127.0.0.1:8080/actuator/health`. A successful start returns `{"status":"UP"}`.
+访问[健康检查地址](http://127.0.0.1:8080/actuator/health)，预期响应为 `{"status":"UP"}`。保持后端运行。
 
-Start the UI from the repository root:
-
+另开终端，在仓库根目录执行：
 ```bash
 cd asterloom-ui
 npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/` and switch between AI Client and Studio. The health indicator uses the Vite proxy. If the backend port changes, update `asterloom-ui/vite.config.ts`.
+访问 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)，在 AI Client（`/#/client`）和 Studio（`/#/studio`）之间切换。界面展示后端健康状态和可拖拽示例图，不调用模型或执行工作流。若修改后端端口，同步调整 [vite.config.ts](asterloom-ui/vite.config.ts) 的代理配置。若任一默认端口被占用，先关闭占用进程或调整对应配置。
 
-To serve the UI from the same JAR, build the frontend first, then return to the repository root:
+### 前后端一体化打包（可选）
 
+启动一体化应用前先停止原后端进程。在仓库根目录执行：
 ```bash
 cd asterloom-ui
 npm ci
@@ -89,60 +86,158 @@ mvn -B -ntp -Pweb-assets -pl asterloom-server -am clean package
 java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 ```
 
-Open `http://127.0.0.1:8080/`. The UI uses hash routing.
+访问 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。界面通过 hash 路由保留两个入口。
 
-## Configuration
+<!-- doc-section:architecture -->
+## 技术架构
 
-| Setting | Default |
+下图展示的是**目标逻辑架构**，不是已部署服务或已实现接口。虚线表示后续客户端/API 接入及横切治理关系。当前后端为一个模块化 Spring Boot 进程，而非微服务系统。
+
+```mermaid
+flowchart TB
+    Web["Web: AI Client / Studio"]
+    Later["Future: CLI / IDE"]
+    API["Published application API / MCP (target)"]
+    Entry["Server: REST / SSE"]
+    Runtime["Runtime: Chat / Plan / Agent / Workflow"]
+    Intel["Intelligence: Model / Prompt / Context / Memory / Rules"]
+    RAG["Knowledge: RAG / Evidence"]
+    Ext["Extension: Skills / MCP / Tools"]
+    Platform["Platform: Workspace / Permissions / Release"]
+    Quality["Quality: Trace / Evaluation"]
+    Web --> Entry
+    Later -.-> Entry
+    API -.-> Entry
+    Entry --> Runtime
+    Runtime --> Intel
+    Runtime --> RAG
+    Runtime --> Ext
+    Platform -.-> Entry
+    Platform -.-> Runtime
+    Quality -.-> Runtime
+```
+
+六个领域模块编译依赖 `asterloom-common`，彼此不依赖，由 `asterloom-server` 统一装配。现有 POM 结构遵循这些边界。
+
+| 模块 | 职责（未特别说明时为设计目标） |
 | --- | --- |
-| `AGENT_BIND_ADDRESS` | `127.0.0.1` |
-| `AGENT_PORT` | `8080` |
-| `SPRING_PROFILES_ACTIVE` | `local` when unset; use `postgres` for the database |
-| `AGENT_DB_URL` | `jdbc:postgresql://127.0.0.1:5432/asterloom` (`postgres` profile) |
-| `AGENT_DB_USER` | `asterloom` (`postgres` profile) |
-| `AGENT_DB_PASSWORD` | Required for the `postgres` profile |
+| [asterloom-common](asterloom-common/) | 共享契约、值对象与错误 |
+| [asterloom-platform](asterloom-platform/) | 账号、空间、权限、应用、发布、凭证与文件元数据 |
+| [asterloom-intelligence](asterloom-intelligence/) | 模型、提示词、意图、上下文、记忆与规则 |
+| [asterloom-knowledge](asterloom-knowledge/) | 入库、索引、检索、证据与引用 |
+| [asterloom-extension](asterloom-extension/) | Tool、Skill、MCP、插件、市场与沙箱 |
+| [asterloom-runtime](asterloom-runtime/) | 会话、运行、规划、ReAct、委派、Workflow 与 Chatflow |
+| [asterloom-quality](asterloom-quality/) | 评测、追踪、反馈与经验复用 |
+| [asterloom-server](asterloom-server/) | 唯一可执行 Spring Boot 模块；装配、REST 与 SSE 边界 |
+| [asterloom-ui](asterloom-ui/) | Vue 3 Client 与 Studio |
+| [deploy](deploy/) | 可选本地 PostgreSQL 基础设施 |
+| [docs](docs/) | 设计、流程图、路线图及品牌资源 |
 
-Optional database, from `deploy/`:
+[详细架构](docs/design/assets/architecture.svg) · [模块依赖](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
 
+<!-- doc-section:ecosystem -->
+## 产品生态
+
+| 产品 | 范围 |
+| --- | --- |
+| Asterloom Client | Web AI Client 骨架已存在；智能交互规划中 |
+| Asterloom Studio | Web Studio 骨架与画布示例已存在；应用构建与发布规划中 |
+| Asterloom Runtime | Maven 模块已存在；共享执行引擎规划中 |
+| Asterloom Hub | 规划中的 Studio 能力登记与扩展市场 |
+| Asterloom CLI | 后续命令行客户端 |
+| Asterloom for IntelliJ IDEA / VS Code | 后续 IDE 插件 |
+| Asterloom SDK | 后续面向开发者的集成工具包 |
+
+目标是在不同客户端间复用应用定义、权限与运行时能力。CLI、IDE、SDK 的接口、认证、本地执行边界和交付排期需独立评审，不纳入当前 1.0.0 交付承诺。
+
+<!-- doc-section:configuration -->
+## 配置与可选 PostgreSQL
+
+技术版本由 [pom.xml](pom.xml) 和 [package.json](asterloom-ui/package.json) 管理。引入可选依赖不代表对应集成已完成。
+
+| 组件 | 配置版本 |
+| --- | --- |
+| Java / Maven | JDK 21 · Maven 3.9.x |
+| Spring Boot | 3.5.15 |
+| Spring AI | 1.1.8 |
+| Spring AI Alibaba | 1.1.2.2 · Extensions BOM 1.1.2.3 |
+| Sa-Token | 1.46.0 (auth-spike) |
+| Node.js | 22.12+ (&lt; 23) |
+| Vue / Vite / Vue Flow | 3.5.24 / 7.2.2 / 1.48.2 |
+| TypeScript | 5.9.3 |
+| PostgreSQL / pgvector | 16 · pgvector/pgvector:pg16 |
+
+| 环境变量 | 默认值 / 选项 | 说明 |
+| --- | --- | --- |
+| `AGENT_BIND_ADDRESS` | `127.0.0.1` | 仅绑定本地 |
+| `AGENT_PORT` | `8080` | 后端 HTTP 端口 |
+| `SPRING_PROFILES_ACTIVE` | `local` / `postgres` | 二选一，默认 local |
+| `AGENT_DB_URL` | `jdbc:postgresql://127.0.0.1:5432/asterloom` | 仅 postgres Profile |
+| `AGENT_DB_USER` | `asterloom` | 仅 postgres Profile |
+| `AGENT_DB_PASSWORD` | — | postgres 必填，无默认值 |
+
+PostgreSQL 为可选依赖，使用 Docker、Compose v2 与仓库中的 [compose.yml](deploy/compose.yml)。
+
+在仓库根目录复制环境配置模板（Bash）：
 ```bash
+cd deploy
 cp .env.example .env
-docker compose up -d
 ```
 
-On Windows PowerShell:
-
+Windows PowerShell：
 ```powershell
+cd deploy
 Copy-Item .env.example .env
+```
+
+**启动 Compose 前**，编辑 `deploy/.env`，设置独立的本地 `AGENT_DB_PASSWORD`，不要提交该文件。在 `deploy/` 执行：
+```bash
 docker compose up -d
 ```
 
-Set `AGENT_DB_PASSWORD` in `deploy/.env` before starting. Compose publishes PostgreSQL on `127.0.0.1:5432`. The first migration enables the `vector` extension.
-
-| Maven profile | Purpose |
-| --- | --- |
-| `graph-spike` | Alibaba Agent Framework and Graph Core |
-| `dashscope-spike` | DashScope model library |
-| `document-parsers` | PDF, Tika, and webpage parsers |
-| `auth-spike` | Sa-Token Boot 3 starter |
-| `web-assets` | Package the built UI into the server JAR |
-
-The default build uses Spring AI core libraries. Optional profiles add those dependencies to the build.
-
-## Development
-
-- [Product roadmap](docs/roadmap.md)
-- [Detailed design](docs/design/Agent-Platform-V3-Complete-Design.md)
-- [Repository instructions](AGENTS.md)
-
+PostgreSQL 绑定 `127.0.0.1:5432`。停止 local Profile 的后端，回到仓库根目录，单独为 Java 进程设置密码（Compose 不会将 .env 自动导出到当前终端）。将占位符替换为同一个本地密码。Bash：
 ```bash
-mvn -B -ntp clean verify
+export SPRING_PROFILES_ACTIVE=postgres
+export AGENT_DB_PASSWORD='<your-local-password>'
+java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 ```
 
-Frontend, from `asterloom-ui`:
+Windows PowerShell：
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'postgres'
+$env:AGENT_DB_PASSWORD = '<your-local-password>'
+java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
+```
+
+首个 Flyway 迁移仅启用 `vector` 扩展，业务表尚未建立。若自定义数据库名或用户，同步设置 `AGENT_DB_URL` 和 `AGENT_DB_USER`。不要同时启用 `local` 与 `postgres`。
+
+### 可选 Maven Profile
+
+| Profile | 用途 |
+| --- | --- |
+| `graph-spike` | Alibaba Agent Framework 与 Graph Core |
+| `dashscope-spike` | DashScope 模型库 |
+| `document-parsers` | PDF、Tika 与网页解析 |
+| `auth-spike` | Sa-Token Boot 3 Starter |
+| `web-assets` | 将构建后的 UI 打入服务端 JAR |
+
+<!-- doc-section:development -->
+## 开发与贡献
+
+- 先阅读 [AGENTS.md](AGENTS.md)、[路线图](ROADMAP.md) 和 [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)。
+- 一个独立需求对应一个 Issue 与一个 PR，通过仓库评审流程合并，确保实现与文档一致。
+- 后端使用快速开始中的 Maven 命令验证。前端在仓库根目录执行：
 
 ```bash
+cd asterloom-ui
 npm ci
 npm run build
 ```
 
-`npm run build` includes the TypeScript check. After changing an optional Maven profile, verify that profile and the default build. After changing the PostgreSQL schema, run the migration with the `postgres` profile. Keep this file and `README_zh-CN.md` in sync, and keep the roadmap pair in sync.
+- [CI 工作流](.github/workflows/ci.yml) 校验后端多模块构建与前端构建。修改 Maven Profile 后，同时验证该 Profile 和默认构建；修改 PostgreSQL 表结构后，使用 postgres Profile 验证真实迁移。
+- 保持 [README.md](README.md)、[README.en.md](README.en.md) 与 [ROADMAP.md](ROADMAP.md) 同步。健康检查不能证明智能体功能可用。
+
+<!-- doc-section:license -->
+## 许可证
+
+[MIT License](LICENSE)。

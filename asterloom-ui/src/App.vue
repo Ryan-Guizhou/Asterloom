@@ -10,7 +10,7 @@ onMounted(() => { void bootstrap.refresh() })
 
 <template>
   <header class="topbar">
-    <strong>Agent Platform</strong>
+    <strong>Asterloom</strong>
     <nav aria-label="平台入口">
       <RouterLink to="/client">AI Client</RouterLink>
       <RouterLink to="/studio">Studio</RouterLink>

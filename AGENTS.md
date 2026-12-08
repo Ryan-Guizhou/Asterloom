@@ -1,6 +1,6 @@
 # Asterloom
 
-当前产品版本是 1.0.0。详细设计见 [Agent Platform V3](docs/design/Agent-Platform-V3-Complete-Design.md)，版本范围见 [路线图](docs/roadmap_zh-CN.md)。新能力追加到路线图的后续版本，并同步中英文 README 与两份路线图。
+当前产品版本为 1.0.0。详细设计见 [Asterloom 1.0.0](docs/design/Agent-Platform-V1-Complete-Design.md)，版本范围见 [路线图](ROADMAP.md)。新能力追加到路线图的后续版本。中文说明放在 `README.md`，英文说明放在 `README.en.md`，两份 README、`QUICKSTART.md` 与路线图保持同步。
 
 这是 Asterloom 仓库，沿用适用的 Peach Java 约定：Java 21、有意义的中文注释、英文日志和错误信息、具名类型、构造器注入、UTF-8、一致的 XML。数据使用 PostgreSQL snake_case、UUID 和 timestamptz/UTC。不引入 Nacos、内部 Feign，也不把服务拆成多个进程。
 

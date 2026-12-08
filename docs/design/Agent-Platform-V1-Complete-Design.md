@@ -1,16 +1,16 @@
-# Agent Platform V3：一体化智能体研发平台与企业级 RAG 知识引擎
+# Asterloom（星织）1.0.0：一体化智能体研发平台与企业级 RAG 知识引擎
 
-> 设计评审稿 | 2026-12-08 | 产品代号 Agent Platform（暂定）
+> 设计文档 | 2026-12-08 | 产品版本 1.0.0
 >
-> 本文为从零建设的目标设计，不是 LightBot、PeachAgent 或上一版 RAG 演示工程已经实现的功能清单。本文以用户提供的优化版 V2.1 ZIP 为底稿，完整替代 V2.1 设计稿。保留原有双入口、提示词工程、意图识别、模型、上下文、记忆、Rules、ReAct、自主规划、Workflow、Skill/MCP、市场、评测、经验闭环和 8 个后端 Maven 模块。V3 仅扩展 RAG：多渠道知识接入、索引前知识增强、回答模型调用前的查询预处理、复杂问题拆解、多路召回与融合、证据组装、质量评测及其必要的跨模块契约。其他模块仅做一致性修正，不新增产品范围。所有接口、数据表、数值初值与流程为设计建议，待技术评审和真实业务验证；未修改现有仓库。
+> 本文是 Asterloom 1.0.0 的目标设计。版本范围和完成状态以根目录 [ROADMAP.md](../../ROADMAP.md) 为准。本版包含双入口、提示词工程、意图识别、模型、上下文、记忆、Rules、ReAct、自主规划、Workflow、Skill/MCP、市场、评测、经验闭环，以及 8 个后端 Maven 模块。知识引擎包含多渠道接入、索引前增强、生成前查询预处理、复杂问题拆解、多路召回与融合、证据组装和质量评测。接口、数据表、数值初值与流程是设计建议，随阶段评审和真实业务验证落地。
 
 ## 阅读说明
 
-本方案供产品、架构、研发、测试评审；解压 ZIP 后用支持 Markdown 图片的编辑器打开本文件，保持 `assets/` 与 Markdown 同级。附带 4 张此前生成的 PNG 概念图、4 张独立绘制的可编辑 SVG（架构、RAG、Client、Studio）及 20 张静态流程 SVG。概念图中的旧布局、示例模型/版本、状态和英文命名不构成已实现事实；文字契约与规范化 SVG/流程图源文件为本轮设计基准。每张流程图都提供独立 SVG，可在支持 Markdown 图片的编辑器正常查看；Mermaid 源文件放在 `diagrams/`，便于后续编辑，不要求阅读器安装 Mermaid 插件。
+本方案供产品、架构、研发、测试评审；在仓库中直接阅读本文件，`assets/` 与 `diagrams/` 分别保存设计图和可维护的图源。附带 4 张此前生成的 PNG 概念图、4 张独立绘制的可编辑 SVG（架构、RAG、Client、Studio）及 20 张静态流程 SVG。概念图中的旧布局、示例模型/版本、状态和英文命名不构成已实现事实；文字契约与规范化 SVG/流程图源文件为本轮设计基准。每张流程图都提供独立 SVG，可在支持 Markdown 图片的编辑器正常查看；Mermaid 源文件放在 `diagrams/`，便于后续编辑，不要求阅读器安装 Mermaid 插件。
 
-## V3 修订范围
+## 1.0.0 知识引擎
 
-| 改造点 | 设计位置 | 原则 |
+| 范围 | 设计位置 | 原则 |
 |---|---|---|
 | 多渠道入库、结构及索引增强 | §10.2–10.3 | 复用原入库 Pipeline、统一来源与版本 |
 | 生成前预处理、查询计划、多路召回、复杂问题 | §10.4 | 不将所有问题交给 LLM 多步执行；依据场景和预算启用 |
@@ -50,7 +50,7 @@
 - 自主智能体：以自然语言理解目标、查询知识、动态加载 Skill/MCP、执行工具、进行轻量或完整规划并验证交付。
 - 确定性自动化：以 Vue Flow 画布配置 Workflow/Chatflow，稳定重复执行、支持 API/定时/Webhook 触发，并可嵌入自主 Agent。
 
-首批市场验证聚焦研发、运维、企业知识与业务自动化。通用底座兼容其他行业；不等同于已经证明市场需求。首个完整版本 V1 包含全部核心域；本文 V3 是设计修订号，不是软件发布版本号。
+首批市场验证聚焦研发、运维、企业知识与业务自动化。通用底座兼容其他行业。当前产品版本是 1.0.0，包含全部核心域；完成状态见根目录 ROADMAP.md。
 
 | 角色 | 主要入口 | 完成目标 |
 |---|---|---|
@@ -134,7 +134,7 @@
 
 ```text
 ┌──────────────────────┬────────────────────────────────────────────────┐
-│ Agent Platform  [⌄]  │  通用助手  ▾       模型：默认智能  ▾   [Studio] │
+│ Asterloom       [⌄]  │  通用助手  ▾       模型：默认智能  ▾   [Studio] │
 │ + 新对话              │                                                │
 │ 我的应用              │                今天想完成什么？                 │
 │ 我的任务          2   │                                                │
@@ -404,24 +404,24 @@ Workspace 是资源归属、成员和权限边界。Project 仅作为应用/资�
 沿用 V2.1 对模块依赖和开发成本的评估。原 V2.0 的 11 个后端模块不必全部独立：`common + core` 合并；`model + context` 合并（其中 Prompt、Intent、Rules、Memory 仍保持独立包）；`runtime + workflow` 合并（共享运行基础设施，不混淆调度语义）。RAG 独立保留，作为质量与长期演进的重点。一个聚合 POM、8 个后端构件、1 个 Vue 工程、1 个业务服务。
 
 ```text
-agent-platform/
-├── pom.xml                      # 聚合及依赖版本
-├── agent-common/                # 基础类型、错误、跨模块最小契约
-├── agent-platform/              # account / workspace / application / release
-│   └── ...                      # permission / credential / file / environment
-├── agent-intelligence/          # model / prompt / inputassistant / intent
-│   └── ...                      # context / memory / rules
-├── agent-knowledge/             # source / parser / ingestion / index
-│   └── ...                      # retrieval / evidence / citation / governance
-├── agent-extension/             # tool / skill / mcp / plugin / marketplace
-│   └── ...                      # capability / sandbox
-├── agent-runtime/               # session / run / react / planning / task
-│   └── ...                      # delegation / checkpoint / workflow / chatflow
-├── agent-quality/               # evaluation / tracequery / feedback / experience
-├── agent-server/                # Spring Boot 启动、REST、SSE、装配
-├── agent-web/                   # Vue3 + TS + Vue Flow；client / studio
-├── deploy/                      # Compose、配置示例、挂载与初始化说明
-└── docs/                        # 设计、API、开发和部署文档
+Asterloom/
+├── pom.xml                         # 聚合及依赖版本，${revision} = 1.0.0-SNAPSHOT
+├── asterloom-common/               # 基础类型、错误、跨模块最小契约
+├── asterloom-platform/             # account / workspace / application / release
+│   └── ...                         # permission / credential / file / environment
+├── asterloom-intelligence/         # model / prompt / inputassistant / intent
+│   └── ...                         # context / memory / rules
+├── asterloom-knowledge/            # source / parser / ingestion / index
+│   └── ...                         # retrieval / evidence / citation / governance
+├── asterloom-extension/            # tool / skill / mcp / plugin / marketplace
+│   └── ...                         # capability / sandbox
+├── asterloom-runtime/              # session / run / react / planning / task
+│   └── ...                         # delegation / checkpoint / execution / workflow / chatflow / workspace
+├── asterloom-quality/              # evaluation / tracequery / feedback / experience
+├── asterloom-server/               # 唯一 Spring Boot 启动、REST、SSE、装配
+├── asterloom-ui/                   # Vue 3 + TypeScript + Vue Flow；client / studio
+├── deploy/                         # Compose 与环境变量示例
+└── docs/                           # 设计、流程图与品牌资源
 ```
 
 | Maven 模块 | 自己拥有的状态和职责 | 对外边界（拟议接口） |
@@ -465,7 +465,7 @@ agent-platform/
 | 可观测 | Micrometer、应用 Run trace、可选 OpenTelemetry | 业务可追踪与技术性能指标分离 |
 | 部署 | Docker Compose | 一个后端 + PostgreSQL；其他能力按需 profile |
 
-本方案采用 PostgreSQL 是独立绿地项目的建议，不强制改变已有 peach-cloud 的 MySQL 5.7；如指定 MySQL 为主库，单独评审全文和向量存储适配。Spring AI 官方已有 PromptTemplate、模型调用、Tool Calling 和结构化输出抽象；具体方法签名必须以实际锁定的版本文档和编译测试为准，不把当前线上参考文档 API 直接当成 1.x 可用实现。
+Asterloom 1.0.0 以 PostgreSQL 与 pgvector 作为主库和向量检索。Spring AI 官方已有 PromptTemplate、模型调用、Tool Calling 和结构化输出抽象；具体方法签名以锁定的 1.1 版本文档和编译测试为准，不把 2.x 示例 API 直接当成 1.x 可用实现。
 
 <a id="section-08"></a>
 
@@ -601,13 +601,13 @@ Studio 规则中心：导入预览、Markdown 编辑、作用域选择、启用/
 
 ## 10. 企业级 RAG：证据优先的双 Pipeline
 
-RAG 是平台的关键业务能力，不是附属的向量数据库查询工具。V3 的主线是提高实际知识覆盖、证据召回率和回答准确率，而非无条件堆叠算法。设计目标是：回答事实时有可核验原文；查询文件时能找到文件本身；复杂任务可以获得完整的必要证据；用户有权访问才允许预览、下载和引用；知识更新后可可靠追溯历史版本。检索和生成分离，Client、Agent、Workflow、OpenAPI 和评测使用同一检索契约。需要实时数据或精确统计时由 Agent 调用 MCP/SQL，不将所有实时业务数据向量化。初版优先实现可维护的双 Pipeline，而非另建通用 DAG/ETL 平台。
+RAG 是平台的关键业务能力，不是附属的向量数据库查询工具。1.0.0 的知识引擎提高实际知识覆盖、证据召回率和回答准确率，而不无条件堆叠算法。设计目标是：回答事实时有可核验原文；查询文件时能找到文件本身；复杂任务可以获得完整的必要证据；用户有权访问才允许预览、下载和引用；知识更新后可可靠追溯历史版本。检索和生成分离，Client、Agent、Workflow、OpenAPI 和评测使用同一检索契约。需要实时数据或精确统计时由 Agent 调用 MCP/SQL，不将所有实时业务数据向量化。初版优先实现可维护的双 Pipeline，而非另建通用 DAG/ETL 平台。
 
 ![图 5：RAG 证据召回与文件引用（规范化 SVG）](assets/rag-evidence.svg)
 
 ![图 6：此前生成的 RAG 证据链路概念图](assets/rag-evidence-concept.png)
 
-图 6 是 V2.1 的交互概念而非 V3 API 事实：其中 Rules Filter 指**业务范围规则**，不等于指令文件能授权知识；ACL 在召回前执行并在结果交付时再检查。文件 URL 由服务端授权签发或通过预览接口访问，不由模型编造。图中模型名、分数、文件及版本为示例。以下契约和图 5 优先于概念图。
+图 6 是早期交互概念，不是 1.0.0 的 API 事实：其中 Rules Filter 指**业务范围规则**，不等于指令文件能授权知识；ACL 在召回前执行并在结果交付时再检查。文件 URL 由服务端授权签发或通过预览接口访问，不由模型编造。图中模型名、分数、文件及版本为示例。以下契约和图 5 优先于概念图。
 
 ### 10.1 业务能力与检索任务类型
 
@@ -669,7 +669,7 @@ RAG 是平台的关键业务能力，不是附属的向量数据库查询工具�
 
 #### 10.2.2 提升入库知识的可检索性（Index-time Retrieval Optimization）
 
-召回率低往往不是向量模型太差，而是知识在入库时丢失关键语义。V3 在现有 IR、Chunk、Enrich 和 Index 阶段中增加以下策略；不额外增加 Pipeline 或 Maven 模块。
+召回率低往往不是向量模型太差，而是知识在入库时丢失关键语义。1.0.0 在现有 IR、Chunk、Enrich 和 Index 阶段中增加以下策略；不额外增加 Pipeline 或 Maven 模块。
 
 | 策略 | 实际业务问题 | 实施方法与默认决策 |
 |---|---|---|
@@ -768,7 +768,7 @@ RAG 的 `QueryPreprocessor` 负责检索语义而不是重新定义用户目标�
   "retrievalIntent": "COMPARE_AND_VERIFY",
   "profile": "DEEP",
   "profileVersion": "rp-3",
-  "hardFilters": {"product": "peach-cloud", "versions": ["V1", "V2"], "documentStatus": ["PUBLISHED", "ARCHIVED"]},
+  "hardFilters": {"product": "asterloom", "versions": ["V1", "V2"], "documentStatus": ["PUBLISHED", "ARCHIVED"]},
   "protectedTerms": ["V1", "V2", "权限缓存", "失效"],
   "subQueries": [
     {"id": "q1", "query": "V1 权限缓存失效机制", "version": "V1", "dependsOn": [], "expectedEvidence": ["失效触发条件", "缓存键与过期策略"]},
@@ -894,7 +894,7 @@ Reranker 建议使用支持实际语言和输入长度的交叉编码器或 API 
   "profile": "STANDARD",
   "knowledgeRefs": ["kb-engineering"],
   "documentRefs": [],
-  "filters": {"product": "peach-cloud", "environment": "production", "status": "PUBLISHED"},
+  "filters": {"product": "asterloom", "environment": "production", "status": "PUBLISHED"},
   "asOf": "2026-12-08T00:00:00Z",
   "recallTopK": 40,
   "finalTopK": 6,
@@ -902,7 +902,7 @@ Reranker 建议使用支持实际语言和输入长度的交叉编码器或 API 
 }
 ```
 
-返回示例（以下内容、ID、分数均为虚构的契约样例，不代表真实 peach-cloud 文档或实测）：
+返回示例（以下内容、ID、分数均为虚构的契约样例）：
 
 ```json
 {
@@ -1039,7 +1039,7 @@ Studio 检索测试新增同一页面内的「原始 Query / 改写与子问题 
 
 ### 10.9 最小工程接口、存储与运行代价
 
-`agent-knowledge` 内部继续使用 `source/parser/ingestion/index/retrieval/evidence/citation/governance` 八个职责包；查询预处理、路由、通道、融合、重排、组装放在 retrieval 内部，不额外拆 Maven 模块。Pipeline 是业务编排，接口仅抽象有真实多实现或跨模块用途；不为每个普通 Service 增加一层 SPI。下列为拟议端口，不是 Spring AI 官方 API：
+`asterloom-knowledge` 内部继续使用 `source/parser/ingestion/index/retrieval/evidence/citation/governance` 八个职责包；查询预处理、路由、通道、融合、重排、组装放在 retrieval 内部，不额外拆 Maven 模块。Pipeline 是业务编排，接口仅抽象有真实多实现或跨模块用途；不为每个普通 Service 增加一层 SPI。下列为拟议端口，不是 Spring AI 官方 API：
 
 ```java
 interface KnowledgeSourceProvider {
@@ -1516,7 +1516,7 @@ Compose 最小：后端镜像、PostgreSQL/pgvector、持久化目录、配置�
 
 ## 18. 分期研发与验收
 
-所有核心域进入首个完整版本，但按垂直业务闭环开发。每阶段前技术评审该阶段表结构、接口、图与验收；通过后实施。每个 issue 对应一个 PR，局部编译/测试尽量早跑，合并 release 前全量 CI。以下任务是建议拆分，不是已创建 GitHub Issue。
+1.0.0 是当前产品版本，核心域都在这一版内。S0–S6 只表示这一版内部的实施顺序，不另立产品版本；完成状态以根目录 [ROADMAP.md](../../ROADMAP.md) 为准。每阶段前技术评审该阶段表结构、接口、图与验收；通过后实施。每个 issue 对应一个 PR，局部编译/测试尽量早跑，合并前通过全量 CI。以下任务是建议拆分。
 
 | 阶段 | 研发包（稳定编号） | 可交付业务闭环 |
 |---|---|---|
@@ -1641,4 +1641,4 @@ Compose 最小：后端镜像、PostgreSQL/pgvector、持久化目录、配置�
 - MCP 官方 Registry：https://github.com/modelcontextprotocol/registry
 - LightBot（参考 Java 模块化单体、RAG/Agent/Workflow，不直接假定功能可移植）：https://github.com/finch04/LightBot
 
-本文保留原有 4 张生成式 PNG 概念附件和规范化 SVG；V3 的 RAG 图与全部流程图使用可维护的静态矢量 SVG 并附 Mermaid 源文件。SVG 为独立矢量绘制，不将 PNG 包装成 SVG 冒充矢量图。未开发源码、未创建可交互 UI、未进行 Maven/前端构建和外部环境联调；本次为完整评审方案。具体数据库 DDL、框架补丁、模型/连接器支持矩阵、NodeExecutor 实现、容量 SLO、企业身份和原生桌面能力均为阶段评审决策，不在本稿伪装成已验证事实。首版目标是可靠可用的完整业务闭环，而非以 50 个节点或 60 个任务的数量宣称成熟度。
+本文保留 4 张生成式 PNG 概念附件和规范化 SVG；1.0.0 的 RAG 图与全部流程图使用可维护的静态矢量 SVG 并附 Mermaid 源文件。SVG 为独立矢量绘制，不将 PNG 包装成 SVG 冒充矢量图。本文为设计评审基线；实际源码、界面、构建与联调状态以仓库 README、CI 和阶段验收记录为准。具体数据库 DDL、框架补丁、模型/连接器支持矩阵、NodeExecutor 实现、容量 SLO、企业身份和原生桌面能力均为阶段评审决策，不在本稿伪装成已验证事实。首版目标是可靠可用的完整业务闭环，而非以 50 个节点或 60 个任务的数量宣称成熟度。
