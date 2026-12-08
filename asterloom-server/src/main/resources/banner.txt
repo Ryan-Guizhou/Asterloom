@@ -1,0 +1,13 @@
+${AnsiColor.BRIGHT_BLUE}                         *${AnsiColor.DEFAULT}
+${AnsiColor.BLUE}                    *    \   |   /    *${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_MAGENTA}                      \   \  |  /   /${AnsiColor.DEFAULT}
+${AnsiColor.WHITE}                   *-----*--*--*-----*${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_MAGENTA}                      /   /  |  \   \${AnsiColor.DEFAULT}
+${AnsiColor.BLUE}                    *    /   |   \    *${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_BLUE}                         *${AnsiColor.DEFAULT}
+
+${AnsiStyle.BOLD}${AnsiColor.BRIGHT_WHITE}  Asterloom${AnsiStyle.NORMAL}
+${AnsiColor.BRIGHT_MAGENTA}  Weave Intelligence. Create Possibilities.${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_BLUE}  星织  ·  统一 Agent 研发与运行平台${AnsiColor.DEFAULT}
+${AnsiColor.WHITE}  Chat  /  Plan  /  Workflow  /  Agent${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_BLACK}  ${application.version:1.0.0-SNAPSHOT}  ·  Spring Boot ${spring-boot.version}${AnsiColor.DEFAULT}
