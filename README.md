@@ -17,8 +17,6 @@ Asterloom（星织）是面向 AI 应用开发者与企业研发团队的开源�
 
 **一个智能内核，多种运行模式，融入每一个工作空间。**
 
-> **研发状态 — S0 / 工程初始化。** 仓库已包含 Maven 多模块工程、Spring Boot 启动与健康检查、Vue Client/Studio 页面骨架及 Vue Flow 渲染示例。产品目标为 1.0.0，工程版本为 `1.0.0-SNAPSHOT`。实际模型对话、Agent 执行、RAG、应用发布与工作空间认证尚未实现。CLI 和 IDE 客户端属于后续产品方向，目前不可安装使用。
-
 <!-- doc-section:story -->
 ## 为什么叫 Asterloom？
 
