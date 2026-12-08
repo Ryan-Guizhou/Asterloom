@@ -1,0 +1,40 @@
+name: Export documentation PNG assets (temporary)
+on:
+  push:
+    branches:
+      - docs/asterloom-brand-readme
+    paths:
+      - .github/workflows/export-doc-png.yml
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: github.ref == 'refs/heads/docs/asterloom-brand-readme'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Install SVG rasterizer and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin fonts-noto-cjk
+      - name: Export PNG from the checked-in SVG sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsvg-convert --width 1440 docs/brand/banner.svg -o docs/brand/banner.png
+          rsvg-convert --width 256 docs/brand/logo.svg -o docs/brand/logo.png
+          rsvg-convert --width 1800 docs/design/assets/architecture.svg -o docs/design/assets/architecture.png
+          rsvg-convert --width 1800 docs/design/assets/rag-evidence.svg -o docs/design/assets/rag-evidence.png
+          rsvg-convert --width 1800 docs/design/assets/flows/07-module-dependencies.svg -o docs/design/assets/flows/07-module-dependencies.png
+          file docs/brand/banner.png docs/brand/logo.png docs/design/assets/architecture.png docs/design/assets/rag-evidence.png docs/design/assets/flows/07-module-dependencies.png
+          git add docs/brand/banner.png docs/brand/logo.png docs/design/assets/architecture.png docs/design/assets/rag-evidence.png docs/design/assets/flows/07-module-dependencies.png
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: export PNG from existing brand and architecture SVG sources'
+          git push origin HEAD:refs/heads/docs/asterloom-brand-readme
