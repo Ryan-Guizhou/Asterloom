@@ -6,7 +6,7 @@
 >
 > 当前版本：**v1.0.0**（规划中）
 
-产品版本以本文为准。v1.0.0 是当前这一版的完整范围；新的产品能力在确定后追加为后续版本。详细设计见 [Asterloom 1.0.0 设计](docs/design/Agent-Platform-V1-Complete-Design.md)。
+产品版本以本文为准。v1.0.0 是当前这一版的完整范围；新的产品能力在确定后追加为后续版本。正式需求与验收见 [PRD](docs/design/PRD-Asterloom.md)，执行机制及分布式演进见 [统一运行时设计](docs/design/Unified-Runtime-Design.md)，详细设计见 [Asterloom 1.0.0 设计](docs/design/Agent-Platform-V1-Complete-Design.md)。
 
 ---
 
@@ -66,7 +66,8 @@
 | --- | --- | --- |
 | 统一 Run | 规划中 | 会话、步骤、预算、审批、取消与恢复 |
 | Agent | 规划中 | ReAct、可编辑计划、任务拆分和多 Agent 委派 |
-| Workflow | 规划中 | 与 Agent 共用执行基础设施，图执行保持确定 |
+| Workflow | 规划中 | JSON DSL、外层 DAG、受控循环子图，优先 Graph；与 Agent 共用执行基础设施 |
+| 执行机制 | 规划中 | 固定准备责任链、逐轮 Context Pipeline、Agent Framework、Graph 与持久化 Worker 各自负责；兼容性验证后启用 |
 | 质量闭环 | 规划中 | 评测、追踪、回放；反馈经审核后沉淀为经验 |
 
 ### v1.0.0 数据与部署
@@ -84,7 +85,7 @@
 
 ## 后续版本
 
-v1.0.0 交付并稳定之后，新能力写在这里，每个版本使用自己的标题。
+v1.0.0 交付并稳定之后，新能力写在这里，每个版本使用自己的标题。候选演进：基于 peach-cloud 的五类服务拆分、独立 Worker、可信业务 Agent Client Starter/gRPC；须有真实负载、安全或跨网络需求并独立评审，不属于 v1.0.0 交付承诺。
 
 ---
 
