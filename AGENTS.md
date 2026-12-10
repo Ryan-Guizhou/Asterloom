@@ -1,6 +1,6 @@
 # Asterloom
 
-当前产品版本为 1.0.0。详细设计见 [Asterloom 1.0.0](docs/design/Agent-Platform-V1-Complete-Design.md)，版本范围见 [路线图](ROADMAP.md)。新能力追加到路线图的后续版本。中文说明放在 `README.md`，英文说明放在 `README.en.md`，两份 README、`QUICKSTART.md` 与路线图保持同步。
+当前产品版本为 1.0.0。需求与验收见 [PRD](docs/design/PRD-Asterloom.md)，运行时契约见 [统一运行时设计](docs/design/Unified-Runtime-Design.md)，详细设计见 [Asterloom 1.0.0](docs/design/Agent-Platform-V1-Complete-Design.md)，版本范围见 [路线图](ROADMAP.md)。新能力追加到路线图的后续版本。中文说明放在 `README.md`，英文说明放在 `README.en.md`，两份 README、`QUICKSTART.md` 与路线图保持同步。
 
 这是 Asterloom 仓库，沿用适用的 Peach Java 约定：Java 21、有意义的中文注释、英文日志和错误信息、具名类型、构造器注入、UTF-8、一致的 XML。数据使用 PostgreSQL snake_case、UUID 和 timestamptz/UTC。不引入 Nacos、内部 Feign，也不把服务拆成多个进程。
 
@@ -17,7 +17,7 @@
 -   密钥、密码和 API Key 放在环境变量或 `deploy/.env`。不提交 `.env`、密钥、生成物或含敏感信息的日志。
 -   服务默认绑定 `127.0.0.1`。
 -   `asterloom-knowledge` 负责入库、检索、证据、引用和治理。检索返回原文证据和经过授权的文件引用。简单检索不额外强制调用大模型。Agent 和 Workflow 使用同一套检索契约。
--   Workflow 与 Agent 共用执行基础设施。图执行保持确定，ReAct 保持动态，两者不同时各跑一套自动工具循环。外部副作用需要明确授权，并处理结果未知的情况。
+-   固定准备使用责任链，逐轮上下文和 RAG 使用受控 Pipeline；Workflow 使用 JSON DSL + 外层 DAG + 受控循环，优先复用 Graph；Agent 优先复用 Framework，均以阶段验证为准。Workflow 与 Agent 共用执行基础设施。图执行保持确定，ReAct 保持动态，两者不同时各跑一套自动工具循环。外部副作用需要明确授权，并处理结果未知的情况。
 
 ## 验证
 

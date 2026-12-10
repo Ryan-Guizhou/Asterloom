@@ -6,6 +6,8 @@
 
 ## 阅读说明
 
+2026-12-10 补充：产品需求与业务验收以 [PRD](PRD-Asterloom.md) 为基线；固定准备责任链、逐轮上下文 Pipeline、Agent Framework、Graph、工具及 Worker 的执行契约见 [统一运行时设计](Unified-Runtime-Design.md)。本文继续作为详细领域设计；两份新增文档不改变 1.0.0 八模块单进程、PostgreSQL 基线及 S0–S6 范围。后续 peach-cloud 分布式演进单独评审。
+
 本方案供产品、架构、研发、测试评审；在仓库中直接阅读本文件，`assets/` 与 `diagrams/` 分别保存设计图和可维护的图源。附带 4 张此前生成的 PNG 概念图、4 张独立绘制的可编辑 SVG（架构、RAG、Client、Studio）及 20 张静态流程 SVG。概念图中的旧布局、示例模型/版本、状态和英文命名不构成已实现事实；文字契约与规范化 SVG/流程图源文件为本轮设计基准。每张流程图都提供独立 SVG，可在支持 Markdown 图片的编辑器正常查看；Mermaid 源文件放在 `diagrams/`，便于后续编辑，不要求阅读器安装 Mermaid 插件。
 
 ## 1.0.0 知识引擎
@@ -454,7 +456,7 @@ Asterloom/
 | 领域 | 推荐 | 原因/约束 |
 |---|---|---|
 | 后端 | JDK 21、Spring Boot 3.5.x、Spring AI 1.1.x 与兼容的 Spring AI Alibaba 1.x | 先通过 BOM spike 确定版本，不混用 Boot 4/AI 2.x API |
-| 运行时 | Spring AI 受控 Tool Calling；评估 Alibaba ReactAgent/Graph | 避免两层自动工具执行；Graph 只有满足恢复、动态工具、审批、图语义才采用 |
+| 运行时 | 优先验证 Alibaba Agent Framework/Graph；Spring AI 受控模型调用 | 避免两层自动工具执行；Graph 只有满足恢复、动态工具、审批、图语义才采用 |
 | 前端 | Vue3、TypeScript、Vite、Vue Flow、Pinia | Client 和 Studio 共用设计系统、路由、鉴权；Vue Flow 只负责编辑，不负责调度 |
 | 编辑器 | 普通输入 textarea/contenteditable 或成熟编辑组件；Studio Monaco/CodeMirror 按需 | 优先中文输入法、变量补全、Diff、撤销，不实现整套 IDE |
 | 数据库 | PostgreSQL + pgvector + FTS | 首版减少中间件，模型维度与索引一致；中文检索评测后优化分词 |
@@ -472,6 +474,8 @@ Asterloom 1.0.0 以 PostgreSQL 与 pgvector 作为主库和向量检索。Spring
 ## 8. 统一运行时、计划和多 Agent
 
 ### 8.1 统一 Run 与不同执行语义
+
+RunCoordinator 负责统一生命周期；PreparationPipeline 只负责固定准备，不执行模型。Context Pipeline 在每轮模型前按需构建上下文；Advisor/Hook 适配生命周期，避免重复检索或工具循环。Direct、Agent Framework、Workflow Graph 由 EngineRouter 分流，Task/Worker 驱动持久化执行，与 SSE 连接解耦。具体契约见 [统一运行时设计](Unified-Runtime-Design.md)。
 
 Agent 定义是可版本化资产；Run 是一次执行；Session 是多轮会话；Step 是模型/工具/节点/任务调用。Workflow、Agent、Chat、Plan 共用 Run 记录、事件、预算、授权、审批、取消和恢复接口，但调度逻辑不强行合并。Client AUTO 的路由结果保存到实际执行策略与理由。
 
@@ -1246,6 +1250,8 @@ NodeTypeDefinition：type、version、category、label、configSchema、inputPor
 
 ### 12.4 图调度与数据语义
 
+平台 JSON DSL 通过节点注册中心和动态编译器映射 StateGraph/CompiledGraph；布局不进入执行协议，节点版本、配置 Schema、输入输出及端口需要校验。Graph 适配器不得泄露到跨域端口，复杂并行/嵌套/恢复先验证后开放。详见 [运行时设计 §5](Unified-Runtime-Design.md#5-动态-workflow-编译与执行)。
+
 控制边决定执行时机，变量映射决定输入。发布时校验节点唯一、入口、可达出口、类型、端口、上游可用性、错误分支、循环与资源版本。顶层 DAG，循环和迭代使用显式 LOOP/FOREACH 子图；并行度、迭代次数、深度受限，每次迭代独立 execution path。分支未选节点标为 SKIPPED；互斥分支 merge 仅消费实际选中输出；并行 JOIN-ALL 等待全部实际激活分支，失败传播规则明确。JOIN-ANY 首批不启用，定义取消/忽略剩余分支语义和测试后开放。避免并行变量覆盖；聚合操作必须显式。表达式白名单只读取合法输入、变量、节点输出和产物引用，不允许任意 Java/JS/反射读取。
 
 变量作用域：run.input/output、node.output、loop local、session、app/environment config、受授权 DataTable。Session 变量需类型及并发修订控制；同一会话并行 Run 默认排队，后续按独立状态隔离验证并发。DataTable 首版仅简单结构化记录和查询，不是低代码数据库平台；生产写入同样检查权限、幂等与审计。密钥独立 credentialRef，不进入普通变量。
@@ -1607,7 +1613,7 @@ Compose 最小：后端镜像、PostgreSQL/pgvector、持久化目录、配置�
 | 单服务/多模块 | 8 个后端模块，两个前端布局，一个业务进程 | 模块依赖与真实启动装配 |
 | 客户端 | 首版 Web Client，不额外原生桌面工程 | 移动端/中文 IME/键盘体验；是否需要本机能力 |
 | Model framework | Spring Boot 3/Spring AI 1.x/兼容 Alibaba 1.x | BOM、安全维护、流式 Tool Calling、真实模型和 MCP 兼容；禁止混用 2.x 示例 API |
-| Workflow runtime | 先验证 Graph，满足语义复用，否则简单自研调度 | 持久化暂停恢复、分支合并、动态工具、子图、取消 |
+| Workflow runtime | 优先验证 Graph；不满足则限制拓扑或评审替代调度 | 持久化暂停恢复、分支合并、动态工具、子图、取消 |
 | Prompt/Intent | 简单规则与 LLM 结构化输出，低成本补全 | 中文、真实业务样本、阈值、延迟成本和隐私政策 |
 | RAG | 独立知识模块，pgvector+FTS，证据/文件双粒度、双 Pipeline、多源同步、检索预处理/多通道/复杂问题、原子发布与引用校验 | 中文检索质量、原文 locator、向量维度、容量、复杂解析、检索消融实验、真实黄金集和分场景成本 |
 | Rules | AGENTS.md/CLAUDE.md 标准文件与 AGENT.md/CLOUD.md 自定义兼容，统一作用域 | 目录匹配、多仓库、规则冲突、导入兼容范围与 CLOUD.md 的团队自定义语义 |
