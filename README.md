@@ -4,7 +4,7 @@
 
 **统一 Agent 研发与运行平台。**
 
-简体中文 | [English](README.en.md) · [快速开始](QUICKSTART.md) · [路线图](ROADMAP.md) · [技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
+简体中文 | [English](README.en.md) · [快速开始](QUICKSTART.md) · [路线图](ROADMAP.md) · [产品需求](docs/design/PRD-Asterloom.md) · [技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1)](LICENSE)
 
@@ -42,7 +42,7 @@ Logo 的中心星核代表共享运行时，交织的轨道代表编排与上下
 | Extensions | Skill、MCP、Tool、受控执行与能力复用 |
 | Governance | 空间权限、人工审批、执行追踪、评测与审核后的反馈沉淀 |
 
-AI Client 面向已发布应用的使用与智能体协作，Studio 面向应用设计、调试、评测和发布。Workflow、Chatflow 与 Agent 共用运行基础设施，同时保持确定性图执行和动态 ReAct 的各自语义。具体范围见[路线图](ROADMAP.md)，证据优先的知识检索流程见 [RAG 设计图](docs/design/assets/rag-evidence.svg)。
+AI Client 面向已发布应用的使用与智能体协作，Studio 面向应用设计、调试、评测和发布。Workflow、Chatflow 与 Agent 共用运行基础设施，同时保持确定性图执行和动态 ReAct 的各自语义。业务需求与验收见 [PRD](docs/design/PRD-Asterloom.md)，具体范围见[路线图](ROADMAP.md)，证据优先的知识检索流程见 [RAG 设计图](docs/design/assets/rag-evidence.svg)。
 
 <!-- doc-section:quick-start -->
 ## 快速开始
@@ -133,7 +133,7 @@ flowchart TB
 | [deploy](deploy/) | 可选本地 PostgreSQL 基础设施 |
 | [docs](docs/) | 设计、流程图、路线图及品牌资源 |
 
-[详细架构](docs/design/assets/architecture.svg) · [模块依赖](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
+[统一运行时设计](docs/design/Unified-Runtime-Design.md) · [详细架构](docs/design/assets/architecture.svg) · [模块依赖](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
 
 <!-- doc-section:ecosystem -->
 ## 产品生态

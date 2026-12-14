@@ -4,7 +4,7 @@
 
 **A unified agent development and runtime platform.**
 
-[简体中文](README.md) | English · [Quick start](QUICKSTART.md) · [Roadmap](ROADMAP.md) · [Design](docs/design/Agent-Platform-V1-Complete-Design.md)
+[简体中文](README.md) | English · [Quick start](QUICKSTART.md) · [Roadmap](ROADMAP.md) · [Product requirements (Chinese)](docs/design/PRD-Asterloom.md) · [Design](docs/design/Agent-Platform-V1-Complete-Design.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1)](LICENSE)
 
@@ -16,8 +16,6 @@
 Asterloom is an open-source, self-hosted agent development platform for AI application developers and enterprise engineering teams. Its goal is to connect models, knowledge, memory, skills and tools through a shared runtime so developers can create autonomous agents, deterministic workflows and evidence-grounded applications without rebuilding the same infrastructure.
 
 **One intelligent core. Multiple execution modes. Every workspace.**
-
-> **Development status — S0 / project initialization.** The Maven reactor, Spring Boot startup and health endpoint, Vue Client/Studio shell and Vue Flow rendering example are in the repository. The product target is 1.0.0; the build version is `1.0.0-SNAPSHOT`. Actual model conversations, agent execution, RAG, application publishing and workspace authentication are not implemented yet. CLI and IDE clients are future product directions, not installed clients.
 
 <!-- doc-section:story -->
 ## Why Asterloom?
@@ -44,7 +42,7 @@ The following capabilities are **design targets for 1.0.0**, not a release check
 | Extensions | Skill, MCP and tools, controlled execution and capability reuse |
 | Governance | Workspace permissions, human approval, execution traces, evaluation and reviewed feedback |
 
-AI Client is intended for consuming published applications and collaborating with agents; Studio is for designing, debugging, evaluating and publishing them. Workflow and Chatflow share run infrastructure with Agent while retaining distinct deterministic graph and dynamic ReAct execution semantics. See the [roadmap](ROADMAP.md) for scope and the [RAG design diagram](docs/design/assets/rag-evidence.svg) for the evidence-first pipeline.
+AI Client is intended for consuming published applications and collaborating with agents; Studio is for designing, debugging, evaluating and publishing them. Workflow and Chatflow share run infrastructure with Agent while retaining distinct deterministic graph and dynamic ReAct execution semantics. See the [PRD (Chinese)](docs/design/PRD-Asterloom.md) for requirements and acceptance criteria, the [roadmap](ROADMAP.md) for scope and the [RAG design diagram](docs/design/assets/rag-evidence.svg) for the evidence-first pipeline.
 
 <!-- doc-section:quick-start -->
 ## Quick start
@@ -135,7 +133,7 @@ The six domain modules compile against `asterloom-common`, not one another; `ast
 | [deploy](deploy/) | Optional local PostgreSQL infrastructure |
 | [docs](docs/) | Design, diagrams, roadmap and brand assets |
 
-[Detailed architecture](docs/design/assets/architecture.svg) · [Module dependencies](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 design](docs/design/Agent-Platform-V1-Complete-Design.md)
+[Unified runtime design (Chinese)](docs/design/Unified-Runtime-Design.md) · [Detailed architecture](docs/design/assets/architecture.svg) · [Module dependencies](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 design](docs/design/Agent-Platform-V1-Complete-Design.md)
 
 <!-- doc-section:ecosystem -->
 ## Product ecosystem
