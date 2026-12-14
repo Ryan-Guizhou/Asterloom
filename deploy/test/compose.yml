@@ -1,0 +1,10 @@
+services:
+  model:
+    image: python:3.12-slim
+    command: ["python", "-B", "/model.py"]
+    volumes:
+      - ./test/model.py:/model.py:ro
+  app:
+    depends_on:
+      model:
+        condition: service_started

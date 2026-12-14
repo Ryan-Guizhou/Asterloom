@@ -1,21 +1,54 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
-import { useBootstrapStore } from './stores/bootstrap'
+import { onMounted, ref } from 'vue'
+import { api, attempt, settings, workflows, error, type Settings } from './api/workspace'
 
-const bootstrap = useBootstrapStore()
-const healthLabel = computed(() => ({ checking: '检查中', up: '后端健康', unavailable: '后端未连接' })[bootstrap.health])
-onMounted(() => { void bootstrap.refresh() })
+const password = ref('')
+const checking = ref(true)
+
+async function login() {
+  await attempt(async () => {
+    await api('login', { password: password.value })
+    password.value = ''
+    settings.value = await api<Settings>('settings')
+  })
+}
+function logout() {
+  void attempt(async () => {
+    await api('logout', {})
+    settings.value = undefined
+    workflows.value = []
+  })
+}
+onMounted(async () => {
+  await attempt(async () => {
+    settings.value = await api<Settings>('settings')
+  })
+  if (error.value.includes('密码错误')) error.value = ''
+  checking.value = false
+})
 </script>
 
 <template>
-  <header class="topbar">
-    <strong>Asterloom</strong>
-    <nav aria-label="平台入口">
-      <RouterLink to="/client">AI Client</RouterLink>
-      <RouterLink to="/studio">Studio</RouterLink>
+  <header>
+    <strong><i>✦</i> Asterloom</strong>
+    <nav v-if="settings">
+      <RouterLink to="/client">对话</RouterLink><RouterLink to="/studio">工作室</RouterLink>
     </nav>
-    <button type="button" class="health" @click="bootstrap.refresh()">{{ healthLabel }} · 刷新</button>
+    <button v-if="settings" @click="logout">退出</button>
   </header>
-  <main class="content"><RouterView /></main>
+  <div v-if="error" class="error" role="alert" @click="error = ''">{{ error }} ×</div>
+  <main v-if="settings"><RouterView /></main>
+  <form v-else-if="!checking" class="panel login" @submit.prevent="login">
+    <small>ASTERLOOM / PERSONAL</small>
+    <h1>登录个人工作区</h1>
+    <label
+      >管理密码<input
+        type="password"
+        v-model="password"
+        required
+        autocomplete="current-password"
+        maxlength="256"
+    /></label>
+    <button class="primary">登录</button>
+  </form>
 </template>
