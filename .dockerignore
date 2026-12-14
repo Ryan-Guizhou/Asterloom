@@ -1,0 +1,12 @@
+**
+!pom.xml
+!asterloom-*/
+!asterloom-*/pom.xml
+!asterloom-*/src/
+!asterloom-*/src/**
+!asterloom-ui/*.json
+!asterloom-ui/index.html
+!asterloom-ui/vite.config.ts
+**/.env*
+**/*.key
+**/*.pem

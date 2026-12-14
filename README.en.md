@@ -47,7 +47,7 @@ AI Client is intended for consuming published applications and collaborating wit
 <!-- doc-section:quick-start -->
 ## Quick start
 
-Step-by-step setup, the optional database and common problems are in [QUICKSTART.md](QUICKSTART.md). The commands below follow the checked-in build and configuration; they are for the initialization shell, not a functional AI application.
+For a **single-owner deployment**, follow [QUICKSTART](QUICKSTART.md). Copy deploy/.env.example to deploy/.env, set separate passwords and the model endpoint, then run `docker compose -f deploy/personal.yml up -d --build --wait`. The commands below are for development.
 
 **Prerequisites:** JDK 21, Maven 3.9.x, Node.js 22.12+ on the 22.x line, npm. The default `local` profile does not require a model key, database, Redis, Nacos or Docker.
 
@@ -72,7 +72,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Switch between AI Client (`/#/client`) and Studio (`/#/studio`). The UI shows backend health and a draggable sample graph; it does not invoke a model or execute a workflow. If you change the backend port, adjust the proxy in [vite.config.ts](asterloom-ui/vite.config.ts). If either default port is occupied, stop the conflicting process or adjust the corresponding configuration.
+Open [the development UI](http://127.0.0.1:5173/). Login requires the postgres,personal profiles. Update the Vite proxy if the backend port changes.
 
 ### Package the Web UI with the server (optional)
 
@@ -140,9 +140,9 @@ The six domain modules compile against `asterloom-common`, not one another; `ast
 
 | Product | Scope |
 | --- | --- |
-| Asterloom Client | Web AI Client shell exists; intelligent interaction planned |
-| Asterloom Studio | Web Studio shell and canvas example exist; authoring and publishing planned |
-| Asterloom Runtime | Maven module exists; shared execution engine planned |
+| Asterloom Client | Conversations, knowledge answers and published workflows |
+| Asterloom Studio | Document management, retrieval tests and sequential workflow publishing |
+| Asterloom Runtime | Shared inference, retrieval and step traces |
 | Asterloom Hub | Planned capability registry / marketplace in Studio |
 | Asterloom CLI | Future command-line client |
 | Asterloom for IntelliJ IDEA / VS Code | Future IDE extensions |
@@ -171,7 +171,7 @@ Pinned technology versions are defined in [pom.xml](pom.xml) and [package.json](
 | --- | --- | --- |
 | `AGENT_BIND_ADDRESS` | `127.0.0.1` | Local-only bind |
 | `AGENT_PORT` | `8080` | Backend HTTP port |
-| `SPRING_PROFILES_ACTIVE` | `local` / `postgres` | Choose one profile; default local |
+| `SPRING_PROFILES_ACTIVE` | local / postgres / postgres,personal | Defaults to local. The combined profiles enable the personal workspace |
 | `AGENT_DB_URL` | `jdbc:postgresql://127.0.0.1:5432/asterloom` | Postgres profile only |
 | `AGENT_DB_USER` | `asterloom` | Postgres profile only |
 | `AGENT_DB_PASSWORD` | — | Required with postgres; no default |
@@ -209,7 +209,7 @@ $env:AGENT_DB_PASSWORD = '<your-local-password>'
 java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 ```
 
-The first Flyway migration enables the `vector` extension only; domain schemas are not yet present. If custom database name/user values are used, set `AGENT_DB_URL` and `AGENT_DB_USER` to match. Do not combine `local` and `postgres`.
+Flyway V1 enables vector and V2 creates the personal workspace tables. Keep local and postgres mutually exclusive.
 
 ### Optional Maven profiles
 

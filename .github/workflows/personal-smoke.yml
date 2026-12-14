@@ -1,0 +1,36 @@
+name: Personal deployment smoke test
+on:
+  pull_request:
+    paths:
+      - 'asterloom-*/**'
+      - 'deploy/**'
+      - 'pom.xml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/personal-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated stack and verify HTTP contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          export POSTGRES_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export AGENT_DB_PASSWORD="$(openssl rand -hex 24)"
+          export ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          export CHAT_MODELS=demo,second EMBED_MODEL=vec MODEL_URL=http://model:9998/v1
+          stack=(docker compose -p "smoke-$GITHUB_RUN_ID" -f deploy/personal.yml -f deploy/test/compose.yml)
+          trap '"${stack[@]}" down --volumes' EXIT
+          "${stack[@]}" up --build --wait --wait-timeout 180
+          python3 deploy/test/verify.py
+          "${stack[@]}" restart app
+          "${stack[@]}" up --wait --wait-timeout 180
+          python3 deploy/test/verify.py

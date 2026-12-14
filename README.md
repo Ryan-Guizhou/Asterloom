@@ -47,7 +47,7 @@ AI Client 面向已发布应用的使用与智能体协作，Studio 面向应用
 <!-- doc-section:quick-start -->
 ## 快速开始
 
-逐步操作、可选数据库和常见问题见 [QUICKSTART.md](QUICKSTART.md)。以下命令依据仓库现有构建与配置编写，用于启动初始化工程，而非完整的 AI 应用。
+**个人私有版** 支持单机登录、模型选择、历史对话、知识检索与引用、顺序工作流版本发布和执行追踪。请按 [部署与验收指南](QUICKSTART.md) 配置 Docker Compose、PostgreSQL 和兼容 OpenAI 的模型。下面介绍开发模式。
 
 **环境要求：** JDK 21、Maven 3.9.x、Node.js 22.12 及以上且属于 22.x、npm。默认 `local` Profile 不需要模型密钥、数据库、Redis、Nacos 或 Docker。
 
@@ -72,7 +72,7 @@ npm ci
 npm run dev
 ```
 
-访问 [http://127.0.0.1:5173/](http://127.0.0.1:5173/)，在 AI Client（`/#/client`）和 Studio（`/#/studio`）之间切换。界面展示后端健康状态和可拖拽示例图，不调用模型或执行工作流。若修改后端端口，同步调整 [vite.config.ts](asterloom-ui/vite.config.ts) 的代理配置。若任一默认端口被占用，先关闭占用进程或调整对应配置。
+访问 [本地前端](http://127.0.0.1:5173/)。登录与工作室需要同时启用 postgres,personal。若修改后端端口，同步调整 Vite 代理。
 
 ### 前后端一体化打包（可选）
 
@@ -140,9 +140,9 @@ flowchart TB
 
 | 产品 | 范围 |
 | --- | --- |
-| Asterloom Client | Web AI Client 骨架已存在；智能交互规划中 |
-| Asterloom Studio | Web Studio 骨架与画布示例已存在；应用构建与发布规划中 |
-| Asterloom Runtime | Maven 模块已存在；共享执行引擎规划中 |
+| Asterloom Client | 多轮对话、知识问答与已发布工作流 |
+| Asterloom Studio | 文档管理、测试检索、顺序工作流配置和版本发布 |
+| Asterloom Runtime | 共享模型与检索执行管线、节点追踪 |
 | Asterloom Hub | 规划中的 Studio 能力登记与扩展市场 |
 | Asterloom CLI | 后续命令行客户端 |
 | Asterloom for IntelliJ IDEA / VS Code | 后续 IDE 插件 |
@@ -171,7 +171,7 @@ flowchart TB
 | --- | --- | --- |
 | `AGENT_BIND_ADDRESS` | `127.0.0.1` | 仅绑定本地 |
 | `AGENT_PORT` | `8080` | 后端 HTTP 端口 |
-| `SPRING_PROFILES_ACTIVE` | `local` / `postgres` | 二选一，默认 local |
+| `SPRING_PROFILES_ACTIVE` | local / postgres / postgres,personal | 默认 local，最后一种启用个人版 |
 | `AGENT_DB_URL` | `jdbc:postgresql://127.0.0.1:5432/asterloom` | 仅 postgres Profile |
 | `AGENT_DB_USER` | `asterloom` | 仅 postgres Profile |
 | `AGENT_DB_PASSWORD` | — | postgres 必填，无默认值 |
@@ -209,7 +209,7 @@ $env:AGENT_DB_PASSWORD = '<your-local-password>'
 java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 ```
 
-首个 Flyway 迁移仅启用 `vector` 扩展，业务表尚未建立。若自定义数据库名或用户，同步设置 `AGENT_DB_URL` 和 `AGENT_DB_USER`。不要同时启用 `local` 与 `postgres`。
+Flyway V1 启用 vector，V2 创建个人工作区表。不要同时启用 local 和 postgres。
 
 ### 可选 Maven Profile
 

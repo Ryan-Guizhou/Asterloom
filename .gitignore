@@ -34,3 +34,4 @@ Desktop.ini
 *.log
 runtime/
 data/
+deploy/*.dump

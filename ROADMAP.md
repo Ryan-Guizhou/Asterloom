@@ -21,7 +21,7 @@
 
 ## v1.0.0：统一运行时与证据优先知识引擎
 
-仓库已经接入本版的工程骨架。下表中「已接入」表示模块、启动或页面骨架已经在仓库中；「规划中」表示属于 v1.0.0 的产品能力，尚待实现。
+个人私有版已接入单用户登录、模型选择、历史会话、文档入库、混合检索、引用、顺序工作流发布及运行追踪。部署见 [快速开始](QUICKSTART.md)。下列规划覆盖完整平台，已实现的子集以个人版说明为准。下表中「已接入」表示模块、启动或页面骨架已经在仓库中；「规划中」表示属于 v1.0.0 的产品能力，尚待实现。
 
 ### 架构与工程
 
@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | Maven 多模块 | 已接入 | `asterloom-common` → 六个领域模块 → `asterloom-server`。领域模块之间不互相依赖 |
 | 启动与健康检查 | 已接入 | `asterloom-server` 是唯一 Spring Boot 入口，默认绑定 `127.0.0.1:8080` |
-| Web 双入口 | 已接入 | `asterloom-ui` 提供 AI Client 与 Studio 路由，Studio 含 Vue Flow 示例 |
+| Web 双入口 | 已接入 | `asterloom-ui` 提供 AI Client 与 Studio 路由，Studio 含顺序工作流预览 |
 | 数据基线 | 已接入 | PostgreSQL 16 + pgvector；`deploy/compose.yml`；Flyway 启用 `vector` 扩展 |
 | 依赖边界 | 已接入 | 版本集中在根 POM；Spring Boot 3.5、Spring AI 1.1、Spring AI Alibaba 1.1 |
 

@@ -120,7 +120,7 @@
                                     <rules>
                                         <requireFilesExist>
                                             <files>
-                                                <file>${project.basedir}/../asterloom-ui/dist/index.html</file>
+                                                <file>${maven.multiModuleProjectDirectory}/asterloom-ui/dist/index.html</file>
                                             </files>
                                         </requireFilesExist>
                                     </rules>
@@ -140,7 +140,7 @@
                                     <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
                                     <resources>
                                         <resource>
-                                            <directory>${project.basedir}/../asterloom-ui/dist</directory>
+                                            <directory>${maven.multiModuleProjectDirectory}/asterloom-ui/dist</directory>
                                             <filtering>false</filtering>
                                         </resource>
                                     </resources>

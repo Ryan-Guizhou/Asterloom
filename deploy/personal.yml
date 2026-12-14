@@ -1,0 +1,52 @@
+name: asterloom-personal
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-pgvector/pgvector:pg16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: asterloom
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
+      APP_PASSWORD: ${AGENT_DB_PASSWORD:?Set AGENT_DB_PASSWORD}
+    volumes:
+      - personal-data:/var/lib/postgresql/data
+      - ./init-personal.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d asterloom"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: ..
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 340s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${AGENT_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres,personal
+      AGENT_BIND_ADDRESS: 0.0.0.0
+      AGENT_DB_URL: jdbc:postgresql://postgres:5432/asterloom
+      AGENT_DB_USER: asterloom_app
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:?Set AGENT_DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      MODEL_URL: ${MODEL_URL:?Set API base URL}
+      CHAT_MODELS: ${CHAT_MODELS:?Set model names}
+      MODEL_KEY: ${MODEL_KEY:-}
+      EMBED_MODEL: ${EMBED_MODEL:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 45s
+volumes:
+  personal-data:
