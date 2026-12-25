@@ -13,13 +13,13 @@
 
     <artifactId>asterloom-platform</artifactId>
     <packaging>jar</packaging>
-    <name>agent-platform</name>
-    <description>平台、身份与应用交付</description>
+    <name>asterloom-platform</name>
+    <description>账号、空间、应用发布与提示词</description>
 
     <dependencies>
         <dependency>
             <groupId>com.peach</groupId>
-            <artifactId>asterloom-common</artifactId>
+            <artifactId>asterloom-contracts</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>

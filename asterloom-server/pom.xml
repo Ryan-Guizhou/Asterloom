@@ -13,7 +13,7 @@
 
     <artifactId>asterloom-server</artifactId>
     <packaging>jar</packaging>
-    <name>agent-server</name>
+    <name>asterloom-server</name>
     <description>唯一 Spring Boot 启动与接口装配</description>
 
     <dependencies>
@@ -23,23 +23,59 @@
         </dependency>
         <dependency>
             <groupId>com.peach</groupId>
+            <artifactId>asterloom-contracts</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-infrastructure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
             <artifactId>asterloom-platform</artifactId>
         </dependency>
         <dependency>
             <groupId>com.peach</groupId>
-            <artifactId>asterloom-intelligence</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.peach</groupId>
-            <artifactId>asterloom-knowledge</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.peach</groupId>
-            <artifactId>asterloom-extension</artifactId>
+            <artifactId>asterloom-model</artifactId>
         </dependency>
         <dependency>
             <groupId>com.peach</groupId>
             <artifactId>asterloom-runtime</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-workflow</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-knowledge-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-knowledge-ingestion</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-knowledge-retrieval</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-extension-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-extension-skill</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-extension-mcp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-extension-connector</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.peach</groupId>
+            <artifactId>asterloom-memory</artifactId>
         </dependency>
         <dependency>
             <groupId>com.peach</groupId>
@@ -120,7 +156,7 @@
                                     <rules>
                                         <requireFilesExist>
                                             <files>
-                                                <file>${project.basedir}/../asterloom-ui/dist/index.html</file>
+                                                <file>${maven.multiModuleProjectDirectory}/asterloom-ui/dist/index.html</file>
                                             </files>
                                         </requireFilesExist>
                                     </rules>
@@ -140,7 +176,7 @@
                                     <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
                                     <resources>
                                         <resource>
-                                            <directory>${project.basedir}/../asterloom-ui/dist</directory>
+                                            <directory>${maven.multiModuleProjectDirectory}/asterloom-ui/dist</directory>
                                             <filtering>false</filtering>
                                         </resource>
                                     </resources>

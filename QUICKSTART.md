@@ -4,6 +4,8 @@
 
 这份说明只覆盖当前仓库能启动的工程：后端健康检查、AI Client / Studio 页面骨架，以及可选的 PostgreSQL。它还不包含模型对话、Agent 执行或知识检索。
 
+正式交付目标为 Docker Compose，当前 Compose 只包含 PostgreSQL。五个版本均为待评审设计，范围见[设计目录](docs/README.md)。在旧工作目录首次执行 clean 前，请先按[迁移核对说明](docs/ARCHITECTURE.md#section-8)保全历史资料。
+
 ## 1. 准备环境
 
 | 工具 | 要求 | 检查命令 |

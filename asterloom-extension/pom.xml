@@ -12,22 +12,14 @@
     </parent>
 
     <artifactId>asterloom-extension</artifactId>
-    <packaging>jar</packaging>
-    <name>agent-extension</name>
-    <description>工具、技能与扩展生态</description>
+    <packaging>pom</packaging>
+    <name>asterloom-extension</name>
+    <description>领域聚合与子模块构建</description>
 
-    <dependencies>
-        <dependency>
-            <groupId>com.peach</groupId>
-            <artifactId>asterloom-common</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-mcp</artifactId>
-        </dependency>
-    </dependencies>
+    <modules>
+        <module>asterloom-extension-core</module>
+        <module>asterloom-extension-skill</module>
+        <module>asterloom-extension-mcp</module>
+        <module>asterloom-extension-connector</module>
+    </modules>
 </project>

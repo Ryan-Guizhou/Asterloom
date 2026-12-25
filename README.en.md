@@ -4,7 +4,7 @@
 
 **A unified agent development and runtime platform.**
 
-[简体中文](README.md) | English · [Quick start](QUICKSTART.md) · [Roadmap](ROADMAP.md) · [Product requirements (Chinese)](docs/design/PRD-Asterloom.md) · [Design](docs/design/Agent-Platform-V1-Complete-Design.md)
+[简体中文](README.md) | English · [Quick start](QUICKSTART.md) · [Roadmap](ROADMAP.md) · [Design](docs/versions/v1.0.0/README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1)](LICENSE)
 
@@ -29,20 +29,17 @@ Our design principles are composability, a unified runtime, an open ecosystem, c
 <!-- doc-section:capabilities -->
 ## Product direction
 
-The following capabilities are **design targets for 1.0.0**, not a release checklist of implemented features.
+**Current checkout** — a single Spring Boot entry point, health endpoint, Vue Client and Studio shells, and optional PostgreSQL with pgvector. The five designs are awaiting review. Business features have not shipped.
 
-| Capability | Target |
-| --- | --- |
-| Chat / Auto | Conversational interaction, retrieval and intent-based routing |
-| Plan | Goal clarification, editable plans and task decomposition |
-| Agent | Dynamic ReAct, capability selection, delegation, approval and verification |
-| Workflow / Chatflow | Visual graph authoring, deterministic execution and conversational flows |
-| RAG | Multi-source ingestion, versioned indexing, query rewriting/decomposition, multi-route recall, fusion, rerank and authorized evidence |
-| Intelligence | Model abstraction, prompt and context engineering, memory and project rules (AGENTS.md, AGENT.md, CLAUDE.md, CLOUD.md) |
-| Extensions | Skill, MCP and tools, controlled execution and capability reuse |
-| Governance | Workspace permissions, human approval, execution traces, evaluation and reviewed feedback |
+| Design | Scope |
+|---|---|
+| [1.0 Foundation](docs/versions/v1.0.0/README.md) | Users and spaces, agents, file safety, native visual ingestion and retrieval pipelines |
+| [1.1 AgentFlow](docs/versions/v1.1.0/README.md) | Visual workflows, prompts, context engineering and multimodal input |
+| [1.2 Ecosystem](docs/versions/v1.2.0/README.md) | Skills, MCP, connectors and marketplace |
+| [1.3 Autonomous](docs/versions/v1.3.0/README.md) | Editable plans, delegation, durable tasks and memory |
+| [1.4 Intelligence](docs/versions/v1.4.0/README.md) | Evaluation, experience review, observability and optional Peach SSO |
 
-AI Client is intended for consuming published applications and collaborating with agents; Studio is for designing, debugging, evaluating and publishing them. Workflow and Chatflow share run infrastructure with Agent while retaining distinct deterministic graph and dynamic ReAct execution semantics. See the [PRD (Chinese)](docs/design/PRD-Asterloom.md) for requirements and acceptance criteria, the [roadmap](ROADMAP.md) for scope and the [RAG design diagram](docs/design/assets/rag-evidence.svg) for the evidence-first pipeline.
+[Design index (Chinese)](docs/README.md) · [Roadmap](ROADMAP.md)
 
 <!-- doc-section:quick-start -->
 ## Quick start
@@ -91,64 +88,12 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Hash routing keeps both e
 <!-- doc-section:architecture -->
 ## Architecture
 
-The diagram below describes the **target logical architecture**, not deployed services or currently implemented endpoints. Dotted arrows identify future client/API access and cross-cutting governance. The current backend is one modular Spring Boot process, not a microservice system.
-
-```mermaid
-flowchart TB
-    Web["Web: AI Client / Studio"]
-    Later["Future: CLI / IDE"]
-    API["Published application API / MCP (target)"]
-    Entry["Server: REST / SSE"]
-    Runtime["Runtime: Chat / Plan / Agent / Workflow"]
-    Intel["Intelligence: Model / Prompt / Context / Memory / Rules"]
-    RAG["Knowledge: RAG / Evidence"]
-    Ext["Extension: Skills / MCP / Tools"]
-    Platform["Platform: Workspace / Permissions / Release"]
-    Quality["Quality: Trace / Evaluation"]
-    Web --> Entry
-    Later -.-> Entry
-    API -.-> Entry
-    Entry --> Runtime
-    Runtime --> Intel
-    Runtime --> RAG
-    Runtime --> Ext
-    Platform -.-> Entry
-    Platform -.-> Runtime
-    Quality -.-> Runtime
-```
-
-The six domain modules compile against `asterloom-common`, not one another; `asterloom-server` composes them. The current POM structure follows these boundaries.
-
-| Module | Responsibility (target unless noted) |
-| --- | --- |
-| [asterloom-common](asterloom-common/) | Shared contracts, value objects and errors |
-| [asterloom-platform](asterloom-platform/) | Accounts, workspaces, permissions, applications, releases, credentials and file metadata |
-| [asterloom-intelligence](asterloom-intelligence/) | Models, prompts, intent, context, memory and rules |
-| [asterloom-knowledge](asterloom-knowledge/) | Ingestion, indexing, retrieval, evidence and citations |
-| [asterloom-extension](asterloom-extension/) | Tools, Skills, MCP, plugins, marketplace and sandbox |
-| [asterloom-runtime](asterloom-runtime/) | Sessions, runs, planning, ReAct, delegation, workflows and Chatflow |
-| [asterloom-quality](asterloom-quality/) | Evaluation, tracing, feedback and experience reuse |
-| [asterloom-server](asterloom-server/) | Only executable Spring Boot module; composition, REST and SSE boundary |
-| [asterloom-ui](asterloom-ui/) | Vue 3 Client and Studio |
-| [deploy](deploy/) | Optional local PostgreSQL infrastructure |
-| [docs](docs/) | Design, diagrams, roadmap and brand assets |
-
-[Unified runtime design (Chinese)](docs/design/Unified-Runtime-Design.md) · [Detailed architecture](docs/design/assets/architecture.svg) · [Module dependencies](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 design](docs/design/Agent-Platform-V1-Complete-Design.md)
+One modular Java 21 application. The Maven reactor now contains [17 non-aggregator modules](docs/ARCHITECTURE.md). The target uses one PostgreSQL schema, user and space isolation, and Docker Compose. AgentFlow is the visual workflow. ChatFlow uses the same engine with conversation state. [Runtime contract](docs/ARCHITECTURE.md)
 
 <!-- doc-section:ecosystem -->
 ## Product ecosystem
 
-| Product | Scope |
-| --- | --- |
-| Asterloom Client | Web AI Client shell exists; intelligent interaction planned |
-| Asterloom Studio | Web Studio shell and canvas example exist; authoring and publishing planned |
-| Asterloom Runtime | Maven module exists; shared execution engine planned |
-| Asterloom Hub | Planned capability registry / marketplace in Studio |
-| Asterloom CLI | Future command-line client |
-| Asterloom for IntelliJ IDEA / VS Code | Future IDE extensions |
-| Asterloom SDK | Future developer-facing integration toolkit |
-
-The goal is to reuse application definitions, permissions and runtime capabilities across clients. CLI/IDE/SDK interfaces, authentication, local execution boundaries and delivery schedules require separate technical review. They are not part of the current 1.0.0 commitment.
+Client, Studio and the planned API share release snapshots and authorization. Java SDK delivery starts in 1.1. Compose currently starts PostgreSQL only. See [upgrade precautions](docs/ARCHITECTURE.md#section-8) before cleaning an existing checkout.
 
 <!-- doc-section:configuration -->
 ## Configuration and optional PostgreSQL
@@ -224,7 +169,7 @@ The first Flyway migration enables the `vector` extension only; domain schemas a
 <!-- doc-section:development -->
 ## Development and contribution
 
-- Start with [AGENTS.md](AGENTS.md), the [roadmap](ROADMAP.md) and [1.0.0 design](docs/design/Agent-Platform-V1-Complete-Design.md).
+- Start with [AGENTS.md](AGENTS.md), the [roadmap](ROADMAP.md) and [1.0.0 design](docs/versions/v1.0.0/README.md).
 - Use one issue and one pull request for a coherent change. Review and merge through the repository workflow; keep implementation and documentation aligned.
 - Backend verification is the Maven command in Quick start. Frontend verification from the repository root:
 

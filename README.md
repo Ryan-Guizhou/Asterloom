@@ -4,7 +4,7 @@
 
 **统一 Agent 研发与运行平台。**
 
-简体中文 | [English](README.en.md) · [快速开始](QUICKSTART.md) · [路线图](ROADMAP.md) · [产品需求](docs/design/PRD-Asterloom.md) · [技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
+简体中文 | [English](README.en.md) · [快速开始](QUICKSTART.md) · [路线图](ROADMAP.md) · [技术设计](docs/versions/v1.0.0/README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1)](LICENSE)
 
@@ -29,20 +29,17 @@ Logo 的中心星核代表共享运行时，交织的轨道代表编排与上下
 <!-- doc-section:capabilities -->
 ## 产品方向
 
-以下是 **1.0.0 设计目标**，并非已实现的功能清单。
+**当前仓库**包含单一 Spring Boot 入口、健康检查、Vue 双入口骨架和可选 PostgreSQL + pgvector。五版设计均待评审，业务能力尚未交付。
 
-| 能力 | 目标 |
-| --- | --- |
-| Chat / Auto | 多轮交互、知识检索与意图路由 |
-| Plan | 目标澄清、可编辑计划与任务拆解 |
-| Agent | 动态 ReAct、能力选择、任务委派、审批与验证 |
-| Workflow / Chatflow | 可视化图编排、确定性执行与会话工作流 |
-| RAG | 多源入库、版本化索引、查询改写与拆解、多路召回、融合、重排及授权证据 |
-| Intelligence | 模型抽象、提示词与上下文工程、记忆及项目规则（AGENTS.md、AGENT.md、CLAUDE.md、CLOUD.md） |
-| Extensions | Skill、MCP、Tool、受控执行与能力复用 |
-| Governance | 空间权限、人工审批、执行追踪、评测与审核后的反馈沉淀 |
+| 设计 | 范围 |
+|---|---|
+| [1.0 Foundation](docs/versions/v1.0.0/README.md) | 用户与空间、Agent、文件安全、自研 RAGFlow 可视化入库与检索双流水线 |
+| [1.1 AgentFlow](docs/versions/v1.1.0/README.md) | 可视化工作流、Prompt、上下文工程与多模态 |
+| [1.2 Ecosystem](docs/versions/v1.2.0/README.md) | Skill、MCP、连接器与市场 |
+| [1.3 Autonomous](docs/versions/v1.3.0/README.md) | 计划编辑、委派、任务恢复和记忆 |
+| [1.4 Intelligence](docs/versions/v1.4.0/README.md) | 评测、经验、观测与可选 Peach SSO |
 
-AI Client 面向已发布应用的使用与智能体协作，Studio 面向应用设计、调试、评测和发布。Workflow、Chatflow 与 Agent 共用运行基础设施，同时保持确定性图执行和动态 ReAct 的各自语义。业务需求与验收见 [PRD](docs/design/PRD-Asterloom.md)，具体范围见[路线图](ROADMAP.md)，证据优先的知识检索流程见 [RAG 设计图](docs/design/assets/rag-evidence.svg)。
+[设计导航](docs/README.md) · [路线图](ROADMAP.md)
 
 <!-- doc-section:quick-start -->
 ## 快速开始
@@ -91,64 +88,12 @@ java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 <!-- doc-section:architecture -->
 ## 技术架构
 
-下图展示的是**目标逻辑架构**，不是已部署服务或已实现接口。虚线表示后续客户端/API 接入及横切治理关系。当前后端为一个模块化 Spring Boot 进程，而非微服务系统。
-
-```mermaid
-flowchart TB
-    Web["Web: AI Client / Studio"]
-    Later["Future: CLI / IDE"]
-    API["Published application API / MCP (target)"]
-    Entry["Server: REST / SSE"]
-    Runtime["Runtime: Chat / Plan / Agent / Workflow"]
-    Intel["Intelligence: Model / Prompt / Context / Memory / Rules"]
-    RAG["Knowledge: RAG / Evidence"]
-    Ext["Extension: Skills / MCP / Tools"]
-    Platform["Platform: Workspace / Permissions / Release"]
-    Quality["Quality: Trace / Evaluation"]
-    Web --> Entry
-    Later -.-> Entry
-    API -.-> Entry
-    Entry --> Runtime
-    Runtime --> Intel
-    Runtime --> RAG
-    Runtime --> Ext
-    Platform -.-> Entry
-    Platform -.-> Runtime
-    Quality -.-> Runtime
-```
-
-六个领域模块编译依赖 `asterloom-common`，彼此不依赖，由 `asterloom-server` 统一装配。现有 POM 结构遵循这些边界。
-
-| 模块 | 职责（未特别说明时为设计目标） |
-| --- | --- |
-| [asterloom-common](asterloom-common/) | 共享契约、值对象与错误 |
-| [asterloom-platform](asterloom-platform/) | 账号、空间、权限、应用、发布、凭证与文件元数据 |
-| [asterloom-intelligence](asterloom-intelligence/) | 模型、提示词、意图、上下文、记忆与规则 |
-| [asterloom-knowledge](asterloom-knowledge/) | 入库、索引、检索、证据与引用 |
-| [asterloom-extension](asterloom-extension/) | Tool、Skill、MCP、插件、市场与沙箱 |
-| [asterloom-runtime](asterloom-runtime/) | 会话、运行、规划、ReAct、委派、Workflow 与 Chatflow |
-| [asterloom-quality](asterloom-quality/) | 评测、追踪、反馈与经验复用 |
-| [asterloom-server](asterloom-server/) | 唯一可执行 Spring Boot 模块；装配、REST 与 SSE 边界 |
-| [asterloom-ui](asterloom-ui/) | Vue 3 Client 与 Studio |
-| [deploy](deploy/) | 可选本地 PostgreSQL 基础设施 |
-| [docs](docs/) | 设计、流程图、路线图及品牌资源 |
-
-[统一运行时设计](docs/design/Unified-Runtime-Design.md) · [详细架构](docs/design/assets/architecture.svg) · [模块依赖](docs/design/assets/flows/07-module-dependencies.svg) · [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)
+Java 21 模块化单体，唯一入口 asterloom-server。当前已拆分为[17 个非聚合模块](docs/ARCHITECTURE.md)。目标采用 PostgreSQL 单 Schema、用户和空间隔离、Docker Compose 交付。AgentFlow 即可视化工作流，ChatFlow 为同一引擎的会话模式。[统一运行时](docs/ARCHITECTURE.md)
 
 <!-- doc-section:ecosystem -->
 ## 产品生态
 
-| 产品 | 范围 |
-| --- | --- |
-| Asterloom Client | Web AI Client 骨架已存在；智能交互规划中 |
-| Asterloom Studio | Web Studio 骨架与画布示例已存在；应用构建与发布规划中 |
-| Asterloom Runtime | Maven 模块已存在；共享执行引擎规划中 |
-| Asterloom Hub | 规划中的 Studio 能力登记与扩展市场 |
-| Asterloom CLI | 后续命令行客户端 |
-| Asterloom for IntelliJ IDEA / VS Code | 后续 IDE 插件 |
-| Asterloom SDK | 后续面向开发者的集成工具包 |
-
-目标是在不同客户端间复用应用定义、权限与运行时能力。CLI、IDE、SDK 的接口、认证、本地执行边界和交付排期需独立评审，不纳入当前 1.0.0 交付承诺。
+Client、Studio 和规划中的开放接口共享发布快照与授权。Java SDK 从 1.1 开始交付。当前 Compose 仅启动 PostgreSQL。清理旧工作目录前先读[历史迁移注意事项](docs/ARCHITECTURE.md#section-8)。
 
 <!-- doc-section:configuration -->
 ## 配置与可选 PostgreSQL
@@ -224,7 +169,7 @@ java -jar asterloom-server/target/asterloom-server-1.0.0-SNAPSHOT.jar
 <!-- doc-section:development -->
 ## 开发与贡献
 
-- 先阅读 [AGENTS.md](AGENTS.md)、[路线图](ROADMAP.md) 和 [1.0.0 技术设计](docs/design/Agent-Platform-V1-Complete-Design.md)。
+- 先阅读 [AGENTS.md](AGENTS.md)、[路线图](ROADMAP.md) 和 [1.0.0 技术设计](docs/versions/v1.0.0/README.md)。
 - 一个独立需求对应一个 Issue 与一个 PR，通过仓库评审流程合并，确保实现与文档一致。
 - 后端使用快速开始中的 Maven 命令验证。前端在仓库根目录执行：
 

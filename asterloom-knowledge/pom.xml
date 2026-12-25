@@ -12,54 +12,13 @@
     </parent>
 
     <artifactId>asterloom-knowledge</artifactId>
-    <packaging>jar</packaging>
-    <name>agent-knowledge</name>
-    <description>独立 RAG 知识引擎</description>
+    <packaging>pom</packaging>
+    <name>asterloom-knowledge</name>
+    <description>领域聚合与子模块构建</description>
 
-    <dependencies>
-        <dependency>
-            <groupId>com.peach</groupId>
-            <artifactId>asterloom-common</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-jdbc</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-rag</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-pgvector-store</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-markdown-document-reader</artifactId>
-        </dependency>
-    </dependencies>
-
-    <profiles>
-        <profile>
-            <id>document-parsers</id>
-            <dependencies>
-                <dependency>
-                    <groupId>org.springframework.ai</groupId>
-                    <artifactId>spring-ai-pdf-document-reader</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>org.springframework.ai</groupId>
-                    <artifactId>spring-ai-tika-document-reader</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>org.springframework.ai</groupId>
-                    <artifactId>spring-ai-jsoup-document-reader</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
-    </profiles>
+    <modules>
+        <module>asterloom-knowledge-core</module>
+        <module>asterloom-knowledge-ingestion</module>
+        <module>asterloom-knowledge-retrieval</module>
+    </modules>
 </project>

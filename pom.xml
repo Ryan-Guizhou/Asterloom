@@ -20,11 +20,15 @@
 
     <modules>
         <module>asterloom-common</module>
+        <module>asterloom-contracts</module>
+        <module>asterloom-infrastructure</module>
         <module>asterloom-platform</module>
-        <module>asterloom-intelligence</module>
+        <module>asterloom-model</module>
+        <module>asterloom-runtime</module>
+        <module>asterloom-workflow</module>
         <module>asterloom-knowledge</module>
         <module>asterloom-extension</module>
-        <module>asterloom-runtime</module>
+        <module>asterloom-memory</module>
         <module>asterloom-quality</module>
         <module>asterloom-server</module>
     </modules>
@@ -85,27 +89,72 @@
             </dependency>
             <dependency>
                 <groupId>com.peach</groupId>
+                <artifactId>asterloom-contracts</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-infrastructure</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
                 <artifactId>asterloom-platform</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>com.peach</groupId>
-                <artifactId>asterloom-intelligence</artifactId>
-                <version>${revision}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.peach</groupId>
-                <artifactId>asterloom-knowledge</artifactId>
-                <version>${revision}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.peach</groupId>
-                <artifactId>asterloom-extension</artifactId>
+                <artifactId>asterloom-model</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>com.peach</groupId>
                 <artifactId>asterloom-runtime</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-workflow</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-knowledge-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-knowledge-ingestion</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-knowledge-retrieval</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-extension-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-extension-skill</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-extension-mcp</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-extension-connector</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.peach</groupId>
+                <artifactId>asterloom-memory</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>

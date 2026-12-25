@@ -13,6 +13,6 @@
 
     <artifactId>asterloom-common</artifactId>
     <packaging>jar</packaging>
-    <name>agent-common</name>
-    <description>基础共享契约</description>
+    <name>asterloom-common</name>
+    <description>通用值类型、异常及校验</description>
 </project>

@@ -1,23 +1,19 @@
 # Asterloom
 
-当前产品版本为 1.0.0。需求与验收见 [PRD](docs/design/PRD-Asterloom.md)，运行时契约见 [统一运行时设计](docs/design/Unified-Runtime-Design.md)，详细设计见 [Asterloom 1.0.0](docs/design/Agent-Platform-V1-Complete-Design.md)，版本范围见 [路线图](ROADMAP.md)。新能力追加到路线图的后续版本。中文说明放在 `README.md`，英文说明放在 `README.en.md`，两份 README、`QUICKSTART.md` 与路线图保持同步。
+当前目标 v1.0.0。v1.0.0～v1.4.0 的业务范围以 [ROADMAP](ROADMAP.md)、[设计索引](docs/README.md) 和[决策记录](docs/ARCHITECTURE.md)为准。按版本正文领取任务。设计待用户评审，本轮未授权业务研发。README.md 中文、README.en.md 英文，与 QUICKSTART、路线图和变更记录同步。
 
-这是 Asterloom 仓库，沿用适用的 Peach Java 约定：Java 21、有意义的中文注释、英文日志和错误信息、具名类型、构造器注入、UTF-8、一致的 XML。数据使用 PostgreSQL snake_case、UUID 和 timestamptz/UTC。不引入 Nacos、内部 Feign，也不把服务拆成多个进程。
+Java 21、UTF-8、构造器注入、中文业务注释、英文日志与错误、具名类型。参考 Peach 的 DO、DTO、QO、VO、DAO 与 XML 约定。采用 PostgreSQL 单 Schema、snake_case、UUID、timestamptz/UTC。详见[研发规范](docs/ARCHITECTURE.md)。
 
 ## 模块
 
-后端保持八个 Maven 模块。只有 `asterloom-server` 是 Spring Boot 入口。六个领域模块之间只通过 `asterloom-common` 中的契约协作，由 `asterloom-server` 装配，不跨模块直接访问 DAO。
+保留单服务 asterloom-server，已调整为 17 个非聚合模块，见[模块规划](docs/ARCHITECTURE.md)。跨领域契约归 contracts，禁止直接访问其他领域 DAO。不要增加空实现、伪造业务响应、无用 SPI 或多余适配层。无 Nacos、内部 Feign 或独立业务进程。根 POM 管版本，内部使用 `${revision}`，先查有效依赖树，Spring AI 保持 1.x。Spring AI Alibaba 优先，AgentScope 按验证结果引入。
 
-`asterloom-common` 只放确实跨域的契约和值对象。在有明确用例之前，不增加空接口、空实现、伪造的业务响应、多余适配层或随意的 SPI。
+## 业务约束
 
-依赖版本放在根 POM。内部构件使用 `${revision}`。引入新库前先看有效依赖树。Spring AI 保持在 1.x，不与 2.x 混用。
-
-## 领域约束
-
--   密钥、密码和 API Key 放在环境变量或 `deploy/.env`。不提交 `.env`、密钥、生成物或含敏感信息的日志。
--   服务默认绑定 `127.0.0.1`。
--   `asterloom-knowledge` 负责入库、检索、证据、引用和治理。检索返回原文证据和经过授权的文件引用。简单检索不额外强制调用大模型。Agent 和 Workflow 使用同一套检索契约。
--   固定准备使用责任链，逐轮上下文和 RAG 使用受控 Pipeline；Workflow 使用 JSON DSL + 外层 DAG + 受控循环，优先复用 Graph；Agent 优先复用 Framework，均以阶段验证为准。Workflow 与 Agent 共用执行基础设施。图执行保持确定，ReAct 保持动态，两者不同时各跑一套自动工具循环。外部副作用需要明确授权，并处理结果未知的情况。
+- 用户与空间隔离，个人会话和授权默认私有。凭证来自环境变量或 deploy/.env，禁止提交密钥、生成物或敏感日志。默认仅绑定 127.0.0.1。
+- 自研 RAGFlow，知识域负责入库、检索、原文证据、授权文件和治理。简单检索不强制生成调用。固定准备采用责任链，逐轮上下文和双 Pipeline 受控。
+- AgentFlow 即可视化 Workflow。JSON DSL、外层 DAG、受控循环，优先 Graph。Agent 优先 Framework，两者共用执行基础设施且不重复自动调用工具。副作用逐次授权，结果未知先核对。
+- 首次 clean 前核对[历史迁移](docs/ARCHITECTURE.md#section-8)。设计 SQL 不能直接进入生产迁移。
 
 ## 验证
 

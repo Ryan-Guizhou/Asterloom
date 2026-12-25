@@ -13,13 +13,13 @@
 
     <artifactId>asterloom-quality</artifactId>
     <packaging>jar</packaging>
-    <name>agent-quality</name>
-    <description>评测、追踪及经验沉淀</description>
+    <name>asterloom-quality</name>
+    <description>运行追踪、反馈与评测</description>
 
     <dependencies>
         <dependency>
             <groupId>com.peach</groupId>
-            <artifactId>asterloom-common</artifactId>
+            <artifactId>asterloom-contracts</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
